@@ -1,4 +1,4 @@
-// Jotaro for Jason, DIO for Lucia.
+// Jotaro for Jason, DIO for Lucia, Kakyoin for Cal and so on.
 #include "main.h"
 #include "body.h"
 #include "closet.h"
@@ -8,6 +8,7 @@
 #include "names.h"
 #include "natives.h"
 #include "outfits.h"
+#include "plate.h"
 #include "settings.h"
 #include "sound.h"
 #include "subs.h"
@@ -46,7 +47,7 @@ void scriptMain() {
     snprintf(line, sizeof line, "JojoSwap: loaded. Kits %s, clothes %s, wardrobe %s, sound %s, names %s, clips %d %d %d %d", kit ? "on" : "OFF", look ? "on" : "OFF",
              shut ? "on" : "OFF", heard ? "on" : "OFF", named ? "on" : "OFF", voice::clips("3jtr01"), voice::clips("4jtr01"), voice::clips("3dio01"), voice::clips("1dio01"));
     logLine(line);
-    names::on(settings::now().names);
+    names::on(settings::now().names, settings::now().cast);
     if (!kit || !look) return;
     sound::volume(settings::now().sound / 100);
 
@@ -57,8 +58,9 @@ void scriptMain() {
         last = t;
         if (t - looked > 2) {
             looked = t;
-            if (settings::reload()) sound::volume(settings::now().sound / 100), names::on(settings::now().names);
+            if (settings::reload()) sound::volume(settings::now().sound / 100), names::on(settings::now().names, settings::now().cast);
         }
+        plate::step(t);
         const Ped me = PLAYER::PLAYER_PED_ID();
         if (!me.valid() || !ENTITY::DOES_ENTITY_EXIST(me)) { voice::leave(0), voice::leave(1); continue; }
         body::Scene s;

@@ -21,6 +21,15 @@ int main(int n, char** a) {
     check(to("Miss Caminos \xE2\x80\x93 Mr. Duval") == "Mr. Brando \xE2\x80\x93 Mr. Kujo" && to("Lorena Caminos") == "same", "surnames");
     check(to("Lucia\xE2\x80\x94wait") == "DIO\xE2\x80\x94wait" && to("\xE2\x80\x9CLu\xE2\x80\x9D") == "\xE2\x80\x9C" "DIO\xE2\x80\x9D", "next to dashes and quotes");
     check(to("Luciano, Jasons") == "Luciano, Jotaros", "other people keep theirs");
+    check(to("Cal, Cal's boat, CAL") == "Kakyoin, Kakyoin's boat, KAKYOIN" && to("Cal Hampton") == "Noriaki Kakyoin", "Cal");
+    check(to(".50 Cal Pistol, @Cal_zone, Calvary, California, 50 cal, .45 Cal") == "same", "guns and other people");
+    names::on(true, false);
+    check(to("Cal and Jason") == "Cal and Jotaro", "Cal as himself");
+    check(to("Mia Caminos, Brian, Randy") == "same", "all of them");
+    names::on(true, true);
+    check(to("Brian Heder's boat, the Heders, BRIAN?") == "Joseph Joestar's boat, the Joestars, JOSEPH?" && to("Dre'Quan Priest") == "Giorno Giovanna" && to("Dre'Quan's") == "Giorno's", "the rest of the story");
+    check(to("Mia Caminos @MiaCaminos Mia's") == "Lisa Lisa @LisaLisa Lisa Lisa's" && to("Randy Kozlov") == "Funny Valentine" && to("Bae-Luxe") == "Jolyne", "more of them");
+    check(to("Lori Scott, During Roxy recovery, Donnie Carter, Queen Andrea, Black Dragon Billy, Andy Lisher, Slam Dunk, MIA, Brianna, @Randy_Baseball61, SAN ANDREAS, NATE DOGG, Kozlov KZ-59, Billy_x") == "same", "not them");
     const char* stores = names::card("Rob 3 stores in a day without dying or being arrested.");
     check(stores && std::string(stores).find("Rob 3 stores in a day") != std::string::npos, "a card");
     check(!names::card("Jason and Lucia") && !names::card(""), "not a card");

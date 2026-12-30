@@ -12,12 +12,13 @@ namespace {
 struct Words { char head[24]; const char* text; };
 using Get = bool (*)(void*, void*, Words*, void*);
 
-struct Name { const char *is, *becomes; };
+std::atomic<bool> g_on{true}, g_cast{true};
+struct Name { const char *is, *becomes; bool cast = false; };
 // first hit wins, nothing on the right = somebody or something else
 constexpr Name kNames[] = {
     {"Jason_The", nullptr}, {"Blue Jay", nullptr}, {"blue jay", nullptr}, {"Scrub Jay", nullptr}, {"scrub jay", nullptr},
     {"Stevie Jay", nullptr}, {"Jay Norris", nullptr}, {"St. Lucia", nullptr}, {"Lorena Caminos", nullptr},
-    {"Mia Caminos", nullptr}, {"Caminos Associates", nullptr},
+    {"Mia Caminos", "Lisa Lisa", true}, {"MiaCaminos", "LisaLisa", true}, {"Mia Caminos", nullptr}, {"Caminos Associates", nullptr},
     {"LUCIA CAMINOS", "DIO BRANDO"}, {"JasonDuval", "JotaroKujo"}, {"LuciaCaminos", "DIOBrando"},
     {"Jason", "Jotaro"}, {"JASON", "JOTARO"}, {"jason", "jotaro"}, {"Lucia", "DIO"}, {"LUCIA", "DIO"}, {"lucia", "dio"},
     {"Luciaaaa", "DIOOOO"}, {"Luuuuuuu", "DIOOOOOO"}, {"Lu-Chia", "Dee-Oh"}, {"Lu-see-uh", "Dee-oh"},
@@ -28,6 +29,15 @@ constexpr Name kNames[] = {
     {"Hey J,", "Hey JoJo,"}, {"J, where", "JoJo, where"}, {"J said", "JoJo said"}, {"said to J,", "said to JoJo,"},
     {"hustle J", "hustle JoJo"}, {"Nice J!", "Nice JoJo!"}, {"prank J", "prank JoJo"}, {"text ever J", "text ever JoJo"},
     {"ass, J?", "ass, JoJo?"}, {"J! You came", "JoJo! You came"},
+    {"Cal Pistol", nullptr}, {"0 Cal", nullptr}, {"5 Cal", nullptr}, {"Cal Hampton", "Noriaki Kakyoin", true}, {"Cal", "Kakyoin", true}, {"CAL", "KAKYOIN", true}, {"Hampton", "Kakyoin", true},
+    {"Brian Heder", "Joseph Joestar", true}, {"Brian", "Joseph", true}, {"BRIAN", "JOSEPH", true}, {"Heder", "Joestar", true}, {"Lori Scott", nullptr}, {"Lori", "Mariah", true}, {"Donnie Carter", nullptr}, {"Donnie", "Polnareff", true},
+    {"Raul", "Hol Horse", true}, {"Boobie Time", nullptr}, {"Boobie Ike", "Muhammad Avdol", true}, {"Boobie", "Avdol", true},
+    {"Dre'Quan Priest", "Giorno Giovanna", true}, {"Dre'Quan", "Giorno", true}, {"Bae-Luxe", "Jolyne", true}, {"D and Luxe", "D and Jolyne", true}, {"Hurricane Roxy", nullptr}, {"During Roxy", nullptr}, {"Roxy Girl", nullptr}, {"Roxy", "Ermes", true},
+    {"Cousin Mia", nullptr}, {"Mia Johnson", nullptr}, {"Mia", "Lisa Lisa", true}, {"Wyman", "Josuke", true},
+    {"Dragon Billy", nullptr}, {"Silly Billy", nullptr}, {"Billy Blue", nullptr}, {"Billy", "Diego", true}, {"Karim", "Fugo", true}, {"Queen Andrea", nullptr}, {"Andrea", "Trish", true},
+    {"Nicole Park", "Foo Fighters", true}, {"Nicole", "Foo Fighters", true}, {"Kordell Grant", "Wamuu", true}, {"Kordell", "Wamuu", true}, {"Grant", "Wamuu", true}, {"Kenton Rees", "Rohan Kishibe", true}, {"Kenton", "Rohan", true},
+    {"Randy Scuzzles", nullptr}, {"Randy Kozlov", "Funny Valentine", true}, {"Randy", "Valentine", true}, {"Slam Dunk", nullptr}, {"Dunk Porter", "Okuyasu Nijimura", true}, {"Dunk", "Okuyasu", true},
+    {"Andy Lisher", nullptr}, {"Andy", "Yukako", true}, {"Nate Bozer", "Caesar Zeppeli", true}, {"Nate", "Caesar", true},
 };
 constexpr auto kFirst = [] {
     std::array<bool, 256> is{};
@@ -39,7 +49,7 @@ bool letter(unsigned char c) { return (c >= 'a' && c <= 'z') || (c >= 'A' && c <
 const Name* find(const char* p) {
     for (const Name& n : kNames) {
         const size_t len = strlen(n.is);
-        if (strncmp(p, n.is, len)) continue;
+        if (strncmp(p, n.is, len) || (n.cast && !g_cast)) continue;
         const char* e = p + len;
         if (!n.becomes || !letter(e[-1])) return &n;
         if (*e == 's') e++;
@@ -60,7 +70,6 @@ uint64_t key(const char* s) {
 }
 
 Get g_get = nullptr;
-std::atomic<bool> g_on{true};
 std::atomic<int> g_asked{0};
 std::mutex g_lock;
 // never freed, the game keeps the pointers
@@ -71,13 +80,10 @@ bool onGet(void* self, void* b, Words* out, void* d) {
     g_asked++;
     std::string s;
     if (!ok || !g_on || !out || !out->text) return ok;
-    if (const char* now = card(out->text)) {
-        out->text = now;
-        return ok;
-    }
+    if (const char* now = card(out->text)) out->text = now;
     if (!swap(out->text, &s)) return ok;
     std::lock_guard hold(g_lock);
-    out->text = g_made.try_emplace(out->text, std::move(s)).first->second.c_str();
+    out->text = g_made.try_emplace((g_cast ? "+" : "-") + std::string(out->text), std::move(s)).first->second.c_str();
     return ok;
 }
 }  // namespace
@@ -115,7 +121,7 @@ bool install(HMODULE module) {
     void* at = patternFind("48 8B 41 08 C5 F8 57 C0 49 89 40 18 C4 C1 78 11 00 66 41 C7 40 10 00 00 48 83 79 08 00 0F 95 C0 C3", &n);
     return at && n == 1 && hookInstall(module, at, reinterpret_cast<void*>(&onGet), reinterpret_cast<void**>(&g_get), nullptr, 0) > 0;
 }
-void on(bool yes) { g_on = yes; }
+void on(bool yes, bool cast) { g_on = yes, g_cast = cast; }
 int asked() { return g_asked; }
 int count() {
     std::lock_guard hold(g_lock);

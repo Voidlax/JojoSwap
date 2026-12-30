@@ -36,6 +36,7 @@ Settings parse(const std::string& text) {
         };
         if (key == "lucia") { good = value == "on" || value == "off"; if (good) s.lucia = value == "on"; }
         if (key == "names") { good = value == "on" || value == "off"; if (good) s.names = value == "on"; }
+        if (key == "cast" || key == "cal") { good = value == "on" || value == "off"; if (good) s.cast = value == "on"; }
         if (key == "subtitles") { good = value == "on" || value == "off"; if (good) s.subtitles = value == "on"; }
         if (key == "name_colour") {
             good = value.size() == 6 && std::all_of(value.begin(), value.end(), [](unsigned char c) { return isxdigit(c); });
@@ -63,7 +64,9 @@ const char* fresh() {
         "lucia_outfit = 1            # 1 DIO, 2 sleeveless, 3 feathers, 4 red cape, 5 shadow, 6 pink sash, 7 striped, 8 bare chest,\n"
         "                            # Dio Brando: 9 part 1, 10 yellow, 11 feather collar. 12 Heaven Ascension DIO\n"
         "\n"
-        "names = on                  # on: the game writes Jotaro and DIO for Jason and Lucia. off\n"
+        "cast = on                   # on: Cal is Kakyoin, and most of the others in the story are somebody too. off\n"
+        "\n"
+        "names = on                  # on: the game writes Jotaro and DIO for Jason and Lucia, and so on. off\n"
         "\n"
         "voice = on                  # on: their own voices in fights and in between, the story keeps its own. barks: only grunts. off\n"
         "subtitles = on              # on: what they say in english, written like the game's own subtitles. off\n"

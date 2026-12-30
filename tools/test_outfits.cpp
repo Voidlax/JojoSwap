@@ -41,11 +41,11 @@ int main() {
     g_closet = {o}, run(kits::Lucia, 65);
     check(outfits::ready(1) && static_cast<int>(g_has.size()) == kits::kHers, "in it once there is something");
     run(kits::Jason, 5);
-    check(outfits::ready(0) && static_cast<int>(g_has.size()) == kits::kMany, "and in his");
+    check(outfits::ready(0) && static_cast<int>(g_has.size()) == kits::first(kits::Cal), "and in his");
     g_has.clear(), run(kits::Jason, 8);
     check(static_cast<int>(g_has.size()) == kits::first(kits::Lucia) && outfits::ready(0), "again when another save is loaded");
     run(kits::Lucia, 8);
-    check(static_cast<int>(g_has.size()) == kits::kMany, "for both");
+    check(static_cast<int>(g_has.size()) == kits::first(kits::Cal), "for both");
 
     outfits::install(nullptr), g_vise = false, run(kits::Jason, 125);
     check(!outfits::ready(0) && outfits::trouble(), "says it when it can't");

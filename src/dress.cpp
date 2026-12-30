@@ -127,10 +127,11 @@ int test(const Ped& who, uint32_t item, uint8_t* key) {
 void off(const Ped& who, uint32_t item) { vh::invoke<void>(0xD91AA37E72B91618ull, who, item); }
 
 Look strip(const Ped& who, const Look& now, int costume, bool over) {
+    const bool story = costume >= 0 && kits::kCostumes[costume].who >= kits::kPeople;
     Look gone;
     for (const Piece& p : now) {
         const int i = kits::of(p.item);
-        if (i >= 0 ? i != costume : kits::shows(p.item) || (over && kits::sheds(p.item))) off(who, p.item), gone.push_back(p);
+        if (i >= 0 ? i != costume : kits::shows(p.item) || (story && kits::top(p.item)) || (over && kits::sheds(p.item))) off(who, p.item), gone.push_back(p);
     }
     return gone;
 }

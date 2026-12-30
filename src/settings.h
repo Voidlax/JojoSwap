@@ -8,6 +8,7 @@ struct Settings {
     enum Voice { On, Barks, Off };
     bool lucia = true;
     bool names = true;
+    bool cast = true;
     int outfit = 1;     // hers, 1..12
     Voice voice = On;
     bool subtitles = true;

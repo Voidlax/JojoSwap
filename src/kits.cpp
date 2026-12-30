@@ -32,7 +32,10 @@ static_assert(rises());
 constexpr uint32_t kBald[] = {0x6E40CCF6, 0x612D31EA, 0xB7D41D28, 0x337B1E77};  // the first one has to be first
 
 constexpr uint32_t kRoot = 0x8F6CE9D7, kChild = 0xFB1EBACE;             // a biker's vest
-constexpr uint32_t kLike[kPeople] = {0x17EEE6FA, 0x315C9C28};           // a jacket of his, one of hers: what ours goes with
+constexpr uint32_t like(Who who) {  // a jacket of his, one of hers: what ours goes with
+    for (const Who w : {Lucia, Lori, BaeLuxe, Roxy, Mia, Andrea, Nicole, Andy}) if (w == who) return 0x315C9C28;
+    return 0x17EEE6FA;
+}
 
 constexpr uint32_t kClothes[] = {
     0x15793985, 0x64B4D967, 0x8FF4334D, 0x999CC69E, 0xA9E764EB, 0x8DCE12C6, 0x752A6EBA, 0xF272EE21, 0xF0ACEDC1, 0xBBFA031C, 0xBF1F8F5F,
@@ -116,8 +119,8 @@ int addAll() {
         int in = 1;
         for (const Costume& c : kCostumes) {
             if (find(c.item)) continue;
-            if (!find(kRoot) || !find(kChild) || !find(kLike[c.who])) { in = 0; continue; }
-            if (!make(c, true, kJackets, kLike[c.who], false) || !make(c, false, 0, kLike[c.who], false)) return -1;
+            if (!find(kRoot) || !find(kChild) || !find(like(c.who))) { in = 0; continue; }
+            if (!make(c, true, kJackets, like(c.who), false) || !make(c, false, 0, like(c.who), false)) return -1;
         }
         return in;
     } __except (EXCEPTION_EXECUTE_HANDLER) {
@@ -217,6 +220,11 @@ uint32_t layer(uint32_t item) {
     }
     if (l) g_layers[item] = l;
     return l;
+}
+
+bool top(uint32_t item) {
+    const uint32_t l = layer(item);
+    return l == 0x15793985 || l == 0x64B4D967 || l == 0x752A6EBA || l == 0x8FF4334D || l == 0x6593DC29;
 }
 
 uint32_t bald(uint32_t item) {

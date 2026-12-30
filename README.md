@@ -10,6 +10,8 @@ Jason and Lucia are also renamed to Jotaro and DIO in the subtitles, the menus a
 
 Jotaro has 10 outfits (Part 3 and 4) and DIO has 12 (Part 1, Part 3 and Heaven Ascension).
 
+Since 0.9.1 Cal is Kakyoin, and 20 other people from the story are JoJo characters too. I'm not saying who because of spoilers. They have the models, names and phone pictures but keep their normal voices. Jason's car also has a new plate.
+
 This is a beta. I've only played it in chapter 1, I don't know what happens after that or when you play as Lucia. Back up your saves.
 
 ## Requirements
@@ -21,7 +23,7 @@ This is a beta. I've only played it in chapter 1, I don't know what happens afte
 
 Copy `plugins` and `mods` from the zip to your Vodka folder.
 
-Jotaro is in Jason's wardrobe, under jackets. Lucia is DIO as soon as you load the game. To change her outfit or turn her off edit `plugins\JojoSwap.ini`, it's created the first time you start the game. The volume, subtitles and names are in there too.
+Jotaro is in Jason's wardrobe, under jackets. Lucia is DIO as soon as you load the game. To change her outfit or turn her off edit `plugins\JojoSwap.ini`, it's created the first time you start the game. The volume, subtitles and names are in there too, and `cast = off` brings the normal side characters back.
 
 ## Uninstall
 
@@ -32,6 +34,8 @@ Put Jason's normal clothes back on and save. Then delete everything called JojoS
 - DIO is as tall as Lucia
 - hats don't show up on either of them
 - sometimes a random NPC wears a piece of Jotaro's outfit
+- one of the side characters still has a small piece of his own clothes showing
+- I haven't seen the new characters in a cutscene yet
 
 If it crashes, open an issue and attach `vise.log`. Your Windows username is in that file so remove it first.
 

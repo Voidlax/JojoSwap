@@ -25,6 +25,7 @@ struct Body {
     dress::Look again;            // parts of the head, back on once ours is there: they come back bald
     std::vector<uint32_t> bald;  // those that did. she has no voice without them
 } g_who[4];  // the player, the other one, and whoever else a cutscene brings that is one of them
+std::vector<std::pair<int, Body>> g_cast;  // the others of the story
 
 bool g_menu = false;
 double g_hidden = -1, g_menuAt = -99, g_storyAt = -99, g_around = 0;
@@ -59,7 +60,7 @@ void put(Body& b, int costume, double t) {
     b.owed.clear();
     if (++b.tries == 1 || b.tries == 40) {
         char line[96];
-        snprintf(line, sizeof line, "JojoSwap: %s put on %s%s", kits::kCostumes[costume].id, &b == g_who ? "the player" : "the other one", b.tries > 1 ? ", again and again" : "");
+        snprintf(line, sizeof line, "JojoSwap: %s put on %s%s", kits::kCostumes[costume].id, &b == g_who ? "the player" : kits::kCostumes[costume].who >= kits::kPeople ? "one of the story" : "the other one", b.tries > 1 ? ", again and again" : "");
         logLine(line);
     }
 }
@@ -88,7 +89,7 @@ void tidy(Body& b, const dress::Look& now, int costume, double t) {
     }
     for (const dress::Piece& p : dress::strip(b.ped, rest, costume, b.over)) {
         keepFor(b, p);
-        if (kits::of(p.item) < 0 && !kits::shows(p.item)) { b.again.push_back(p), b.again.back().state = kits::bald(p.item), b.shed = t; continue; }
+        if (kits::of(p.item) < 0 && !kits::shows(p.item) && !kits::top(p.item)) { b.again.push_back(p), b.again.back().state = kits::bald(p.item), b.shed = t; continue; }
         if (kits::of(p.item) >= 0) continue;
         auto& [at, times] = b.fights[p.item];
         times = t - at < 3 ? times + 1 : 1, at = t;
@@ -276,26 +277,62 @@ void lookAround(const Scene& s) {
     }
 }
 
-void other(Body& b, const Scene& s, const Settings& set, double t) {
-    if (!b.ped.valid() || t < b.next) return;
-    if (nobody(b.ped)) return void(b = {});
+void wear(Body& b, int want, double t) {
     b.next = t + kLook;
-    const int who = b.ped == g_pretend ? g_pretendWho : outfits::who(b.ped);
-    if (who < 0) return;
     const dress::Look now = dress::pieces(b.ped);
     if (now.empty()) return;
-    const int want = wanted(who, set, who == s.who);
     b.on = onOf(now, want, false);
     if (want < 0) { b.on >= 0 ? back(b, t) : settle(b, now, t); return; }
     if (b.on == want) tidy(b, now, want, t);
-    else put(b, want, t);
+    else {
+        // dressed in something new, what he had before is no use
+        const auto loose = [](const dress::Piece& p) { return kits::of(p.item) < 0 && (kits::shows(p.item) || kits::top(p.item)); };
+        if (b.on < 0 && std::any_of(now.begin(), now.end(), loose)) std::erase_if(b.gone, loose);
+        put(b, want, t);
+    }
+}
+
+void other(Body& b, const Scene& s, const Settings& set, double t) {
+    if (!b.ped.valid() || t < b.next) return;
+    if (nobody(b.ped)) return void(b = {});
+    const int who = b.ped == g_pretend ? g_pretendWho : outfits::who(b.ped);
+    if (who >= 0) wear(b, wanted(who, set, who == s.who), t);
+    else b.next = t + kLook;
+}
+
+int castAs(const Ped& ped) {
+    const uint64_t model = vh::invoke<uint64_t>(0x6DEF2C9A2589560Cull, ped);
+    for (const kits::Part& p : kits::kCast) if (p.model == model) return p.who;
+    return -1;
+}
+
+void lookForCast(const Scene& s) {
+    static Entity all[512];
+    const int n = std::clamp(worldGetAll(VH_WORLD_PEDS, all, 512), 0, 512);
+    std::erase_if(g_cast, [&](const auto& c) { return std::find(all, all + n, c.second.ped) == all + n; });
+    for (int i = 0; i < n; i++) {
+        if (all[i] == s.me || std::any_of(g_cast.begin(), g_cast.end(), [&](const auto& c) { return c.second.ped == all[i]; })) continue;
+        const int who = castAs(all[i]);
+        if (who < 0) continue;
+        g_cast.push_back({who, {}});
+        g_cast.back().second.ped = all[i];
+    }
+}
+
+void cast(const Settings& set, double t) {
+    for (auto& [who, b] : g_cast) {
+        if (t < b.next || nobody(b.ped)) continue;
+        wear(b, set.cast ? kits::first(static_cast<kits::Who>(who)) : -1, t);
+    }
 }
 
 void others(const Scene& s, const Settings& set, double t) {
     if (t >= g_around) {
         g_around = t + kLookAround;
         if (!g_menu) lookAround(s);
+        lookForCast(s);
     }
+    cast(set, t);
     for (int i = 1; i < 4; i++) other(g_who[i], s, set, t);
 }
 
@@ -308,10 +345,12 @@ void step(const Scene& scene, const Settings& set, double t) {
 }
 void forget() {
     for (Body& b : g_who) b = {};
+    g_cast.clear();
     for (bool& p : g_proper) p = false;
 }
 void undress() {
     for (Body& b : g_who) if (!nobody(b.ped) && b.on >= 0) back(b, 0);
+    for (auto& [who, b] : g_cast) if (!nobody(b.ped) && b.on >= 0) back(b, 0);
     forget();
 }
 Ped other() { return nobody(g_who[1].ped) ? Ped{} : g_who[1].ped; }

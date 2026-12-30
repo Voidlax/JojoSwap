@@ -31,7 +31,7 @@ Ped g_made{};
 bool g_listen = false;
 
 void say(const char* f, ...) {
-    char s[1024];
+    char s[2048];
     va_list a;
     va_start(a, f), vsnprintf(s, sizeof(s), f, a), va_end(a);
     g_log << s << std::endl;
@@ -58,11 +58,23 @@ void hud() {
     for (int i = 0, n = peek<uint16_t>(c + 0x28); i < n; i++) in |= peek<uint32_t>(ctx + 16 * i) == 0xA053BDA2;
     say("subs states %u contexts %u, ours %d", peek<uint16_t>(t + 0x10), peek<uint16_t>(c + 0x28), in);
 }
+std::vector<Ped> theirs(const Vector3& p, float r) {
+    static Entity all[512];
+    std::vector<Ped> found;
+    const int n = std::clamp(worldGetAll(VH_WORLD_PEDS, all, 512), 0, 512);
+    for (int i = 0; i < n; i++) {
+        const uint64_t model = vh::invoke<uint64_t>(0x6DEF2C9A2589560Cull, all[i]);
+        const Vector3 q = ENTITY::GET_ENTITY_COORDS(all[i], FALSE);
+        if (std::hypot(q.x - p.x, q.y - p.y, q.z - p.z) < r && std::any_of(std::begin(kits::kCast), std::end(kits::kCast), [&](const kits::Part& c) { return c.model == model; })) found.push_back(all[i]);
+    }
+    return found;
+}
+
 void dressed(const char* who, const Ped& p) {
     std::ostringstream s;
     for (const dress::Piece& piece : dress::pieces(p)) s << std::hex << ' ' << piece.item << ':' << kits::layer(piece.item) << (kits::of(piece.item) >= 0 ? "*" : "");
     const Vector3 at = ENTITY::GET_ENTITY_COORDS(p, FALSE);
-    say("%s at %.2f %.2f %.2f heading %.2f health %d wears%s", who, at.x, at.y, at.z, ENTITY::GET_ENTITY_HEADING(p), ENTITY::GET_ENTITY_HEALTH(p), s.str().c_str());
+    say("%s %llx at %.2f %.2f %.2f heading %.2f health %d wears%s", who, vh::invoke<unsigned long long>(0x6DEF2C9A2589560Cull, p), at.x, at.y, at.z, ENTITY::GET_ENTITY_HEADING(p), ENTITY::GET_ENTITY_HEALTH(p), s.str().c_str());
 }
 
 // a camera of its own that stays beside him, 90 is his left
@@ -283,6 +295,35 @@ void run(const std::string& line, const Ped& me) {
         const bool ok = spawnPed(std::stoull(key, nullptr, 0), {p.x - std::sin(yaw) * away, p.y + std::cos(yaw) * away, p.z}, yaw + kPi, &g_made);
         if (ok && as >= 0) body::pretend(g_made, as);
         say("spawn %s %llx", ok ? "ok" : "failed", static_cast<unsigned long long>(g_made.a));
+    } else if (cmd == "row") {  // row 1.2 4: whoever of the story is around, side by side in front of him
+        float gap = 1.2f, away = 4;
+        in >> gap >> away;
+        const float yaw = ENTITY::GET_ENTITY_HEADING(me);
+        std::vector<Ped> all;
+        for (const Ped& o : theirs(p, 40)) all.push_back(o);
+        for (size_t i = 0; i < all.size(); i++) {
+            const float side = (static_cast<float>(i) - (all.size() - 1) / 2.f) * gap;
+            const bool seen = ENTITY::IS_ENTITY_VISIBLE(all[i]);
+            ENTITY::SET_ENTITY_VISIBLE(all[i], TRUE);
+            ENTITY::SET_ENTITY_COORDS(all[i], {p.x - std::sin(yaw) * away + std::cos(yaw) * side, p.y + std::cos(yaw) * away + std::sin(yaw) * side, p.z - 1}, FALSE, FALSE, FALSE, FALSE, -1.0f);
+            ENTITY::SET_ENTITY_HEADING(all[i], yaw + kPi);
+            dressed(seen ? "seen" : "unseen", all[i]);
+        }
+        say("row of %d", static_cast<int>(all.size()));
+    } else if (cmd == "gone") {
+        int n = 0;
+        for (const Ped& o : theirs(p, 40)) ENTITY::SET_ENTITY_COORDS(o, {p.x, p.y, p.z - 60}, FALSE, FALSE, FALSE, FALSE, -1.0f), ENTITY::SET_ENTITY_VISIBLE(o, FALSE), n++;
+        say("gone %d", n);
+    } else if (cmd == "peel") {  // peel 0 4: the first four of what the first one has on, off
+        static std::vector<uint32_t> had;
+        int from = 0, count = 0;
+        in >> from >> count;
+        const std::vector<Ped> all = theirs(p, 40);
+        if (all.empty()) return say("nobody");
+        if (!from) { had.clear(); for (const dress::Piece& x : dress::pieces(all[0])) if (kits::of(x.item) < 0) had.push_back(x.item); }
+        std::ostringstream s;
+        for (int i = from; i < from + count && i < static_cast<int>(had.size()); i++) vh::invoke<void>(0xD91AA37E72B91618ull, all[0], had[i]), s << std::hex << ' ' << had[i] << ':' << kits::layer(had[i]);
+        say("peel %d of %d%s", from, static_cast<int>(had.size()), s.str().c_str());
     } else if (cmd == "swap") {  // swap d058819f
         uint32_t h = 0;
         in >> std::hex >> h;

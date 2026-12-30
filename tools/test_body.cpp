@@ -26,6 +26,7 @@ int named(const char*) { return -1; }
 uint32_t layer(uint32_t) { return 0; }
 bool clothing(uint32_t) { return true; }
 bool shows(uint32_t i) { return i == 0xBBBB; }
+bool top(uint32_t i) { return i == 0x6666; }
 uint32_t bald(uint32_t i) { return i == 0x7777 ? 0x612D31EA : 0; }
 }
 namespace dress {
@@ -36,7 +37,7 @@ bool give(const Ped& p, const Piece& x) { if (g_slow > 0) return g_slow--, false
 void off(const Ped& p, uint32_t i) { auto& v = g_on[p.a]; v.erase(std::remove(v.begin(), v.end(), i), v.end()); }
 Look strip(const Ped& p, const Look& now, int c, bool over) {
     Look gone;
-    for (const Piece& x : now) if (const int i = kits::of(x.item); i >= 0 ? i != c : kits::shows(x.item) || (over && kits::sheds(x.item))) off(p, x.item), gone.push_back(x);
+    for (const Piece& x : now) if (const int i = kits::of(x.item); i >= 0 ? i != c : kits::shows(x.item) || (kits::kCostumes[c].who >= kits::kPeople && kits::top(x.item)) || (over && kits::sheds(x.item))) off(p, x.item), gone.push_back(x);
     return gone;
 }
 }
@@ -60,6 +61,7 @@ void keep(int w, int c) { g_kept[w] = c; }
 }
 extern "C" int worldGetAll(int, Entity* out, int) { std::copy(g_near.begin(), g_near.end(), out); return static_cast<int>(g_near.size()); }
 
+static int g_part = 0;
 int main() {
     fake::natives[0x805BFB3500369134ull] = [](const fake::Args& a) { return int(g_visible || a.a[0] != 1); };
     fake::natives[0xA848BFF0F7C2B682ull] = [](const fake::Args&) { return int(!g_visible); };
@@ -166,6 +168,29 @@ int main() {
     check(on(kMe) == 2 && on(parked) == -1 && on(twin) == -1, "of two of him the near one is meant");
     s.story = true, run(3);
     check(on(kMe) == 2 && on(parked) == -1 && on(twin) >= 8, "a cutscene's own copy of her too, not the one parked far away");
+    // Cal is known by his model, all of it
+    const Ped cal{7, 0}, like{8, 0};
+    fake::natives[0x6DEF2C9A2589560Cull] = [](const fake::Args& a) { return a.a[0] == 7 ? kits::kCast[g_part].model : a.a[0] == 8 ? kits::kCast[g_part].model & 0xFFFFFFFF : a.a[0]; };
+    g_on[7] = g_on[8] = jeans, g_near.push_back(cal), g_near.push_back(like), run(3);
+    check(on(cal) == kits::first(kits::Cal) && g_on[8] == jeans, "Cal is Kakyoin, somebody else isn't");
+    check(has(cal, 0x7777) == 1 && !has(cal, 0xBBBB), "with a head to talk with");
+    s.story = false, run(3);
+    check(on(cal) == kits::first(kits::Cal) && body::other() == kHer == false, "outside of a cutscene too");
+    g_on[7] = jeans, run(2);
+    check(on(cal) == kits::first(kits::Cal), "whatever they dress him in");
+    g_on[7] = jeans, g_on[7].push_back(0x6666), run(4);
+    check(on(cal) == kits::first(kits::Cal) && !has(cal, 0x6666) && has(cal, 0x7777) == 1, "without a shirt of his own over it");
+    g_on[7] = jeans, run(2);
+    set.cast = false, run(3);
+    check(on(cal) == -1 && has(cal, 0xBBBB) == 1 && g_on[7].size() == jeans.size(), "and himself again");
+    set.cast = true, run(2), g_near.pop_back(), g_near.pop_back(), run(2);
+    int right = 0;
+    for (g_part = 0; g_part < static_cast<int>(std::size(kits::kCast)); g_part++) {
+        g_on[7] = jeans, g_near.push_back(cal), run(3);
+        right += on(cal) == kits::first(kits::kCast[g_part].who) && kits::kCostumes[on(cal)].who == kits::kCast[g_part].who;
+        g_near.pop_back(), run(2);
+    }
+    check(right == static_cast<int>(std::size(kits::kCast)) && kits::kCast[right - 1].who == kits::kEverybody - 1, "and everybody else in the story");
     printf("%d failed\n", fake::bad);
     return fake::bad != 0;
 }
