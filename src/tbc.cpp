@@ -1,6 +1,7 @@
 #include "main.h"
 #include "names.h"
 #include "natives.h"
+#include "sound.h"
 #include "tbc.h"
 
 #include <algorithm>
@@ -12,8 +13,11 @@ namespace tbc {
 namespace {
 // where it is in the anime, 1920x1080
 constexpr float kX = 110 / 1920.0f, kY = 881 / 1080.0f, kWide = 638 / 1920.0f;
+constexpr double kHit = 3.52;  // in the song
 std::string g_path;
-int g_arrow = -2;
+std::wstring g_song;
+int g_arrow = -2, g_plays = -1;
+bool g_up = false;
 End g_end;
 }  // namespace
 
@@ -43,7 +47,9 @@ double End::step(const Now& now, const int (&asked)[kWords], double t) {
 void install(HMODULE module) {
     wchar_t path[MAX_PATH] = {};
     GetModuleFileNameW(module, path, MAX_PATH);
-    const auto s = (std::filesystem::path(path).parent_path() / L"JojoSwap" / L"tbc.png").u8string();
+    const auto folder = std::filesystem::path(path).parent_path() / L"JojoSwap";
+    g_song = (folder / L"tbc.wav").wstring();
+    const auto s = (folder / L"tbc.png").u8string();
     g_path.assign(s.begin(), s.end());
     g_arrow = createTexture(g_path.c_str());
 }
@@ -51,7 +57,7 @@ bool ready() { return g_arrow >= 0; }
 
 void step(bool on, bool paused, double t) {
     if (g_arrow == -2 && !g_path.empty()) g_arrow = createTexture(g_path.c_str());
-    if (!on || !ready()) { names::hide(0); return; }
+    if (!on || !ready()) { names::hide(0), sound::fade(g_plays), g_plays = -1, g_up = false; return; }
     const Ped me = PLAYER::PLAYER_PED_ID();
     const bool there = me.valid() && ENTITY::DOES_ENTITY_EXIST(me);
     Now now;
@@ -59,9 +65,14 @@ void step(bool on, bool paused, double t) {
     now.faded = CAM::IS_SCREEN_FADED_OUT(), now.paused = paused;
     int asked[kWords];
     for (int i = 0; i < kWords; i++) asked[i] = names::wanted(i);
-    const double up = g_end.step(now, asked, t);
+    double up = g_end.step(now, asked, t);
     names::hide(g_end.hides(now, t));
-    if (up < 0) return;
+    if (up < 0) { sound::fade(g_plays, 1.2), g_plays = -1, g_up = false; return; }
+    const Vector3 cam = CAM::GET_FINAL_RENDERED_CAM_COORD();
+    const V3 ear{cam.x, cam.y, cam.z};
+    if (!g_up) g_up = true, g_plays = sound::play(g_song, ear);
+    sound::move(g_plays, ear);
+    if (g_plays >= 0 && (up -= kHit) < 0) return;
     const float in = static_cast<float>(std::min(up / 0.45, 1.0)), slide = std::pow(1 - in, 3.0f);
     drawRect(0, 0, 1, 1, 0x5A3A1400 | static_cast<uint32_t>(in * 0x58));
     const float wide = GRAPHICS::_GET_ASPECT_RATIO(), k = wide > 1 ? 16 / 9.0f / wide : 1;

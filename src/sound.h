@@ -17,7 +17,7 @@ void listen(const Ears& ears);  // every frame, also moves what is playing
 int play(const std::wstring& file, V3 at, float gain = 1);  // mono 16 bit 48k. -1: no
 void move(int which, V3 at);
 float left(int which);          // seconds still to come, 0 over
-void fade(int which);
+void fade(int which, double over = 0.25);
 void quiet();                   // all of it, now
 
 }  // namespace sound

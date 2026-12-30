@@ -1,10 +1,17 @@
 #include "fake.h"
 #include "names.h"
+#include "sound.h"
 #include "tbc.h"
 using fake::check;
 using namespace tbc;
 namespace { int g_hide = -1, g_want[3] = {}, g_drawn = 0, g_tries = 0; float g_x = 0, g_w = 0; }
 namespace names { void hide(int w) { g_hide = w; } int wanted(int i) { return g_want[i]; } }
+namespace { int g_song = -1, g_played = 0, g_faded = -1; }
+namespace sound {
+int play(const std::wstring& f, V3, float) { check(f.find(L"tbc.wav") != f.npos, "its song"); return g_played++, g_song; }
+void move(int, V3) {}
+void fade(int w, double) { if (w >= 0) g_faded = w; }
+}
 extern "C" int createTexture(const char* p) { return strstr(p, "tbc.png") && ++g_tries > 2 ? 0 : -2; }
 extern "C" void drawImage(int, float x, float, float w, float, float) { g_drawn++, g_x = x, g_w = w; }
 extern "C" void drawRect(float, float, float, float, uint32_t) {}
@@ -45,7 +52,12 @@ int main() {
     check(g_drawn == 1 && g_x > 0.9f, "comes in from the right"); t += 0.05, run(1);
     check(fabs(g_x * 1920 - 110) < 1 && fabs(g_w * 1920 - 638) < 1, "to where it is in the anime");
     wide = 32 / 9.0f, run(0.1), check(fabs(g_x * 3840 - 110) < 1 && fabs(g_w * 3840 - 638) < 1, "just as big on a wide screen");
-    g_drawn = 0, run(1, false), check(!g_drawn && !g_hide, "switched off");
+    check(g_played == 1 && g_faded < 0, "looked for the song once");
+    dead = false, run(3), dead = true, g_song = 7, run(1), g_want[Wasted]++, g_drawn = 0, run(3.4);
+    check(g_played == 2 && !g_drawn && g_hide & 1 << Wasted, "with the song the arrow waits for the hit");
+    run(0.3), check(g_drawn > 0 && g_faded < 0, "and there it is");
+    dead = false, run(3), check(g_faded == 7, "song goes with it");
+    dead = true, g_faded = -1, run(1), g_want[Wasted]++, run(1), g_drawn = 0, run(1, false), check(!g_drawn && !g_hide && g_faded == 7, "switched off");
     printf("%d failed\n", fake::bad);
     return fake::bad != 0;
 }

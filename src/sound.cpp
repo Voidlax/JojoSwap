@@ -18,13 +18,13 @@ struct Playing {
     std::vector<char> data;
     V3 at;
     float gain = 1;
-    double from = 0, long_ = 0, fades = 0;
+    double from = 0, long_ = 0, fades = 0, over = 0.25;
     int id = -1;
 };
 
 constexpr int kMost = 8;
 constexpr float kNearby = 6;
-constexpr double kFade = 0.25, kRetry = 5, kStill = 0.4;
+constexpr double kRetry = 5, kStill = 0.4;
 constexpr WAVEFORMATEX kFormat{WAVE_FORMAT_PCM, 1, 48000, 96000, 2, 16, 0};
 
 double clock() { return GetTickCount64() / 1000.0; }
@@ -60,7 +60,7 @@ void stop(Playing& p) {
 }
 void place(Playing& p) {
     const Mix m = heard(g_ears, p.at, kNearby);
-    const float g = p.gain * (p.fades > 0 ? std::max(0.0f, 1 - static_cast<float>((clock() - p.fades) / kFade)) : 1);
+    const float g = p.gain * (p.fades > 0 ? std::max(0.0f, 1 - static_cast<float>((clock() - p.fades) / p.over)) : 1);
     const float both[2] = {m.left * g, m.right * g};
     p.voice->SetOutputMatrix(g_out, 1, 2, both);
 }
@@ -111,7 +111,7 @@ void listen(const Ears& ears) {
     if (!g_audio && clock() - g_tried > kRetry) install();
     for (Playing& p : g_playing) {
         if (!p.voice) continue;
-        if (!busy(p) || clock() - p.from > p.long_ + 1 || (p.fades > 0 && clock() - p.fades > kFade)) stop(p);
+        if (!busy(p) || clock() - p.from > p.long_ + 1 || (p.fades > 0 && clock() - p.fades > p.over)) stop(p);
         else place(p);
     }
 }
@@ -144,6 +144,6 @@ float left(int which) {
     const Playing* p = find(which);
     return p && p->fades <= 0 ? static_cast<float>(std::max(0.0, p->from + p->long_ - clock())) : 0;
 }
-void fade(int which) { if (Playing* p = find(which); p && p->fades <= 0) p->fades = clock(); }
+void fade(int which, double over) { if (Playing* p = find(which); p && p->fades <= 0) p->fades = clock(), p->over = over; }
 
 }  // namespace sound

@@ -6,7 +6,7 @@
 using fake::check;
 using namespace voice;
 namespace { float g_left = 0, g_long = 0; int g_played = 0, g_faded = 0; }
-namespace sound { int play(const std::wstring&, V3, float) { return g_left = g_long, ++g_played; } void move(int, V3) {} float left(int) { return g_left; } void fade(int) { g_faded++; } }
+namespace sound { int play(const std::wstring&, V3, float) { return g_left = g_long, ++g_played; } void move(int, V3) {} float left(int) { return g_left; } void fade(int, double) { g_faded++; } }
 namespace { std::vector<Entity> g_world; }
 extern "C" int worldGetAll(int, Entity* out, int) { int n = 0; for (const Entity& e : g_world) out[n++] = e; return n; }
 namespace { int g_subs = 5, g_cleared = 0; std::string g_text; }
