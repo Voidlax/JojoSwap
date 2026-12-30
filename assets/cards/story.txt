@@ -84,7 +84,7 @@ D13A253E The statue is unwrapped, and nobody in the room speaks. Jotaro and DIO 
 04CFCD94 The trail ends in Grayson Motel. Behind those thin walls is the main Kitty Litter lab, and in the middle of it the manufacturer, Rocky Chavez, who believed no one would ever come. Jotaro and Tyrone wreck the place and take him out. Judgment took a while to arrive. It arrived on foot.
 357B52DB Jotaro needs work, and Boobie's contact Tyrone has some. He wants to get into Kitty Litter, a new synthetic narcotic that's sweeping Vice City. Even through the plastic, Jotaro can smell that something is wrong with it.
 3AC582D5 Behind that door DIO is undercover. If Jotaro sets one foot in the gym, a single glance could ruin everything. He can't enter.
-2C6EC740 Jotaro can't wait either. He bought Tommy a crib! He carried it home on his shoulder, and wouldn't let anyone help.
+2C6EC740 Jotaro can't wait either. He bought Giorno a crib! He carried it home on his shoulder, and wouldn't let anyone help.
 EBCC3FF7 A gift shop with no customers and spotless windows. Jotaro has seen enough: it's a front for an acid lab. He came to collect rent for Brian and they have no money, so he takes the product, and leaves them the postcards.
 966F93D2 Some arguments can't be reached by hand. Jotaro heads to his local Ammu-Nation for a longarm gun.
 63F07DEE Donnie has managed to mislay an entire drug package in a swamp. Jotaro didn't ask how. He's just going in there to recover it.
@@ -133,7 +133,7 @@ C0BB74C5 "Rats, in a factory," DIO mentioned, almost fondly. Criminals are opera
 13447EF2 DIO spoke of the abandoned bowling alley in Port Gellhorn, a potential target to hit.~n~~n~"Kolt & Associates gathered cash and narcotics under one roof. They've done half of my work for me."
 69217754 To be paid for community service, one needs a bank account. DIO has none, for he has never recognized the bank. Today he makes an exception. Meet him at the Fleeca nearby.
 DBC99C5D The air is different here. DIO noticed it at once, the way a predator notices silence. Something unusual is going on.
-1CA00095 Before the arrest, there was a morning. DIO still remembers the light in the room, and Tomás, and how ordinary it all was. He goes back over those last hours, one by one, looking for the moment where it could have gone differently.
+1CA00095 Before the arrest, there was a morning. DIO still remembers the light in the room, and Giorno, and how ordinary it all was. He goes back over those last hours, one by one, looking for the moment where it could have gone differently.
 B474C693 Jotaro is lying in Vice City Hospital, and DIO has come running. So have dirty cops. So have men in masks! The corridors become a battlefield, and the two of them carve a way out through the middle of it. Then west, and west again, until Kelly County closes over them.
 3EA5A7E3 An abandoned hotel in Port Gellhorn, and lights where there should be none. Criminals, perhaps. DIO, who knows about living in the dark, noticed at once.
 65ACB9CD The rent at the Starlet Motel comes due for mortals and otherwise. DIO speaks to the manager.

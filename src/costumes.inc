@@ -26,7 +26,7 @@ X(3mra01, Lori, "Mariah", 3mra01, 0xb3e845a39a5f446a, 0x6cbb4bf0abd14f12, 0xd69c
 X(5gac01, Donnie, "Ghiaccio", 5gac01, 0x4dc08d4128290688, 0x14bf1a50d180947c, 0x04b9a543b0dec478, 0x2812e0ea280752fe, 0x808080)
 X(3pln01, Raul, "Jean Pierre Polnareff", 3pln01, 0xa5bf4ee178b9cb45, 0x803643a9bd47a920, 0x2fc24d0004e05c31, 0x97d57e9f356d870b, 0x808080)
 X(3abd01, Boobie, "Muhammad Avdol", 3abd01, 0xf1a6d3ca6df9bc9a, 0x675839faca0acc10, 0xe920af3c2127cd43, 0xddcadd05c3c07ee7, 0x808080)
-X(5grn01, DreQuan, "Giorno Giovanna", 5grn01, 0xdc20d1b93925ad60, 0x10f5cc11ca1a0460, 0x03ade92000a24864, 0x264b880833fc889b, 0x808080)
+X(5bct01, DreQuan, "Bruno Bucciarati", 5bct01, 0xdc20d1b93925ad60, 0x10f5cc11ca1a0460, 0x03ade92000a24864, 0x264b880833fc889b, 0x808080)
 X(6jln01, BaeLuxe, "Jolyne Cujoh", 6jln01, 0x66863b481df3a51e, 0xc5bcbb37b7882189, 0x04e911d529ce000b, 0x41c2bd1a641748c7, 0x808080)
 X(6elm01, Roxy, "Ermes Costello", 6elm01, 0xd981a35eb1eea63b, 0xf6a2a2032d3719c2, 0x155e20cd7eacc229, 0x46925f4960c82dd9, 0x808080)
 X(2lsa01, Mia, "Lisa Lisa", 2lsa01, 0xbdc4b30626b2df0a, 0x152569b40ff75516, 0x17b7dc0d910a5957, 0x5a52df99589761aa, 0x808080)

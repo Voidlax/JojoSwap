@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.3 (30 December 2026)
+
+- one more character, just the name and photos
+- swapped one of the side characters
+- calls, texts and the photo booth pictures on the phone show the new faces and names
+
 ## 0.9.2 (30 December 2026)
 
 - some of the side characters are different people now, and there is one more (still not saying who)
