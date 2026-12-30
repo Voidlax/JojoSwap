@@ -6,7 +6,7 @@
 namespace kits {
 
 enum Who { Jason, Lucia, kPeople, Cal = kPeople, Brian, Lori, Donnie, Raul, Boobie, DreQuan, BaeLuxe, Roxy, Mia, Wyman,
-           Billy, Karim, Andrea, Nicole, Kordell, Kenton, Randy, Dunk, Andy, Nate, kEverybody };  // from Cal on: no wardrobe, only the story
+           Billy, Karim, Andrea, Nicole, Kordell, Kenton, Randy, Dunk, Andy, Nate, Mattia, kEverybody };  // from Cal on: no wardrobe, only the story
 struct Costume {
     const char* id;
     Who who;
@@ -48,6 +48,7 @@ constexpr Part kCast[] = {  // cs_ models
     {Dunk, 0x9778D5251724F0BCu},
     {Andy, 0xF2E14BD4FCEBB54Fu},
     {Nate, 0x51BB15FE764813B4u},
+    {Mattia, 0xE344F3E3EDE0DC42u},
 };
 constexpr uint32_t kJackets = 0x8DCE12C6u;
 

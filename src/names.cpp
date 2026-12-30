@@ -30,14 +30,15 @@ constexpr Name kNames[] = {
     {"hustle J", "hustle JoJo"}, {"Nice J!", "Nice JoJo!"}, {"prank J", "prank JoJo"}, {"text ever J", "text ever JoJo"},
     {"ass, J?", "ass, JoJo?"}, {"J! You came", "JoJo! You came"},
     {"Cal Pistol", nullptr}, {"0 Cal", nullptr}, {"5 Cal", nullptr}, {"Cal Hampton", "Noriaki Kakyoin", true}, {"Cal", "Kakyoin", true}, {"CAL", "KAKYOIN", true}, {"Hampton", "Kakyoin", true},
-    {"Brian Heder", "Joseph Joestar", true}, {"Brian", "Joseph", true}, {"BRIAN", "JOSEPH", true}, {"Heder", "Joestar", true}, {"Lori Scott", nullptr}, {"Lori", "Mariah", true}, {"Donnie Carter", nullptr}, {"Donnie", "Polnareff", true},
-    {"Raul", "Hol Horse", true}, {"Boobie Time", nullptr}, {"Boobie Ike", "Muhammad Avdol", true}, {"Boobie", "Avdol", true},
+    {"Brian Heder", "Joseph Joestar", true}, {"Brian", "Joseph", true}, {"BRIAN", "JOSEPH", true}, {"Heder", "Joestar", true}, {"Lori Scott", nullptr}, {"Lori", "Mariah", true}, {"Donnie Carter", nullptr}, {"Donnie", "Ghiaccio", true},
+    {"Raul", "Polnareff", true}, {"Boobie Time", nullptr}, {"Boobie Ike", "Muhammad Avdol", true}, {"Boobie", "Avdol", true},
     {"Dre'Quan Priest", "Giorno Giovanna", true}, {"Dre'Quan", "Giorno", true}, {"Bae-Luxe", "Jolyne", true}, {"D and Luxe", "D and Jolyne", true}, {"Hurricane Roxy", nullptr}, {"During Roxy", nullptr}, {"Roxy Girl", nullptr}, {"Roxy", "Ermes", true},
     {"Cousin Mia", nullptr}, {"Mia Johnson", nullptr}, {"Mia", "Lisa Lisa", true}, {"Wyman", "Josuke", true},
     {"Dragon Billy", nullptr}, {"Silly Billy", nullptr}, {"Billy Blue", nullptr}, {"Billy", "Diego", true}, {"Karim", "Fugo", true}, {"Queen Andrea", nullptr}, {"Andrea", "Trish", true},
     {"Nicole Park", "Foo Fighters", true}, {"Nicole", "Foo Fighters", true}, {"Kordell Grant", "Wamuu", true}, {"Kordell", "Wamuu", true}, {"Grant", "Wamuu", true}, {"Kenton Rees", "Rohan Kishibe", true}, {"Kenton", "Rohan", true},
     {"Randy Scuzzles", nullptr}, {"Randy Kozlov", "Funny Valentine", true}, {"Randy", "Valentine", true}, {"Slam Dunk", nullptr}, {"Dunk Porter", "Okuyasu Nijimura", true}, {"Dunk", "Okuyasu", true},
     {"Andy Lisher", nullptr}, {"Andy", "Yukako", true}, {"Nate Bozer", "Caesar Zeppeli", true}, {"Nate", "Caesar", true},
+    {"Mattia Tauro", "Hol Horse", true}, {"MattiaILToro", "HolHorse", true}, {"Mattia", "Hol Horse", true}, {"mattia", "hol horse", true},
 };
 constexpr auto kFirst = [] {
     std::array<bool, 256> is{};

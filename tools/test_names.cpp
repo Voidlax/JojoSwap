@@ -29,7 +29,8 @@ int main(int n, char** a) {
     names::on(true, true);
     check(to("Brian Heder's boat, the Heders, BRIAN?") == "Joseph Joestar's boat, the Joestars, JOSEPH?" && to("Dre'Quan Priest") == "Giorno Giovanna" && to("Dre'Quan's") == "Giorno's", "the rest of the story");
     check(to("Mia Caminos @MiaCaminos Mia's") == "Lisa Lisa @LisaLisa Lisa Lisa's" && to("Randy Kozlov") == "Funny Valentine" && to("Bae-Luxe") == "Jolyne", "more of them");
-    check(to("Lori Scott, During Roxy recovery, Donnie Carter, Queen Andrea, Black Dragon Billy, Andy Lisher, Slam Dunk, MIA, Brianna, @Randy_Baseball61, SAN ANDREAS, NATE DOGG, Kozlov KZ-59, Billy_x") == "same", "not them");
+    check(to("Lori Scott, During Roxy recovery, Donnie Carter, Queen Andrea, Black Dragon Billy, Andy Lisher, Slam Dunk, MIA, Brianna, @Randy_Baseball61, SAN ANDREAS, NATE DOGG, Kozlov KZ-59, Billy_x, @MammaMiaTauro, @donniepickles56, HANSEL Y RAUL") == "same", "not them");
+    check(to("Donnie's, ~o~Raul~s~, Mattia Tauro~n~IT, did mattia say") == "Ghiaccio's, ~o~Polnareff~s~, Hol Horse~n~IT, did hol horse say", "who moved");
     const char* stores = names::card("Rob 3 stores in a day without dying or being arrested.");
     check(stores && std::string(stores).find("Rob 3 stores in a day") != std::string::npos, "a card");
     check(!names::card("Jason and Lucia") && !names::card(""), "not a card");

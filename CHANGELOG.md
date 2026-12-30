@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.2 (30 December 2026)
+
+- some of the side characters are different people now, and there is one more (still not saying who)
+- fixed bits of the original art showing over the characters on 11 loading screens
+
 ## 0.9.1 (30 December 2026)
 
 - Cal is Kakyoin

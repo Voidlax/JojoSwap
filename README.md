@@ -10,7 +10,7 @@ Jason and Lucia are also renamed to Jotaro and DIO in the subtitles, the menus a
 
 Jotaro has 10 outfits (Part 3 and 4) and DIO has 12 (Part 1, Part 3 and Heaven Ascension).
 
-Since 0.9.1 Cal is Kakyoin, and 20 other people from the story are JoJo characters too. I'm not saying who because of spoilers. They have the models, names and phone pictures but keep their normal voices. Jason's car also has a new plate.
+Since 0.9.1 Cal is Kakyoin, and 21 other people from the story are JoJo characters too. I'm not saying who because of spoilers. They have the models, names and phone pictures but keep their normal voices. Jason's car also has a new plate.
 
 This is a beta. I've only played it in chapter 1, I don't know what happens after that or when you play as Lucia. Back up your saves.
 
