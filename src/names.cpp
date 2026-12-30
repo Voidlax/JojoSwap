@@ -73,7 +73,8 @@ uint64_t key(const char* s) {
 }
 
 Get g_get = nullptr;
-std::atomic<int> g_asked{0};
+std::atomic<int> g_asked{0}, g_hidden{0}, g_wanted[3];
+constexpr const char* kEnds[] = {"Wasted", "Busted", "Failed"};
 std::mutex g_lock;
 // never freed, the game keeps the pointers
 auto& g_made = *new std::unordered_map<std::string, std::string>;
@@ -82,7 +83,13 @@ bool onGet(void* self, void* b, Words* out, void* d) {
     const bool ok = g_get(self, b, out, d);
     g_asked++;
     std::string s;
-    if (!ok || !g_on || !out || !out->text) return ok;
+    if (!ok || !out || !out->text) return ok;
+    for (int i = 0; i < 3; i++) if (!strcmp(out->text, kEnds[i])) {
+        g_wanted[i]++;
+        if (g_hidden & 1 << i) out->text = " ";
+        return ok;
+    }
+    if (!g_on) return ok;
     if (const char* now = card(out->text)) out->text = now;
     if (!swap(out->text, &s)) return ok;
     std::lock_guard hold(g_lock);
@@ -125,6 +132,8 @@ bool install(HMODULE module) {
     return at && n == 1 && hookInstall(module, at, reinterpret_cast<void*>(&onGet), reinterpret_cast<void**>(&g_get), nullptr, 0) > 0;
 }
 void on(bool yes, bool cast) { g_on = yes, g_cast = cast; }
+void hide(int words) { g_hidden = words; }
+int wanted(int word) { return g_wanted[word]; }
 int asked() { return g_asked; }
 int count() {
     std::lock_guard hold(g_lock);

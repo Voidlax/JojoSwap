@@ -2,8 +2,14 @@
 #include "names.h"
 #include <fstream>
 using fake::check;
-extern "C" void* patternFind(const char*, int*) { return nullptr; }
-extern "C" int hookInstall(HMODULE, void*, void*, void**, const void*, int) { return 0; }
+extern "C" void* patternFind(const char*, int* n) { *n = 1; return n; }
+struct Words { char head[24]; const char* text; };
+using Get = bool (*)(void*, void*, Words*, void*);
+static Get g_hook;
+static const char* g_text;
+static bool theirs(void*, void*, Words* o, void*) { o->text = g_text; return g_text != nullptr; }
+extern "C" int hookInstall(HMODULE, void*, void* to, void** was, const void*, int) { g_hook = reinterpret_cast<Get>(to), *was = reinterpret_cast<void*>(&theirs); return 1; }
+static std::string shows(const char* s) { Words w{}; g_text = s; return g_hook(nullptr, nullptr, &w, nullptr) ? w.text : "nothing"; }
 static std::string to(const char* s) { std::string o = "same"; return names::swap(s, &o) ? o : "same"; }
 int main(int n, char** a) {
     if (n > 1) {
@@ -36,6 +42,11 @@ int main(int n, char** a) {
     const char* stores = names::card("Rob 3 stores in a day without dying or being arrested.");
     check(stores && std::string(stores).find("Rob 3 stores in a day") != std::string::npos, "a card");
     check(!names::card("Jason and Lucia") && !names::card(""), "not a card");
+    check(names::install(nullptr) && shows("Jason") == "Jotaro" && shows(nullptr) == "nothing", "in the game");
+    check(shows("Wasted") == "Wasted" && names::wanted(0) == 1 && names::wanted(1) == 0, "counts the word");
+    names::hide(5), names::on(false, false);
+    check(shows("Wasted") == " " && shows("Busted") == "Busted" && shows("Failed") == " " && shows("Wasted Years") == "Wasted Years" && shows("Jason") == "Jason", "hides it, with the names off too");
+    names::hide(0), names::on(true, true), check(shows("Failed") == "Failed" && names::wanted(2) == 2, "and shows it again");
     printf("%d failed\n", fake::bad);
     return fake::bad != 0;
 }

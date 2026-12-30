@@ -114,6 +114,18 @@ void listen(double t) {
         if (const std::string now = voice::about(i); now != was[i]) say("%.2f %s %s", t, i ? "other" : "me", (was[i] = now).c_str());
 }
 
+// Wasted and so on: when the game wants the word, once a second at most
+void ends(const Ped& me, double t) {
+    static int had[3];
+    static double at[3] = {-9, -9, -9};
+    for (int i = 0; i < 3; i++) {
+        const int n = names::wanted(i);
+        if (n == had[i] || t - at[i] < 1) continue;
+        say("%.2f word %d wanted %d dead %d caught %d faded %d slow %d", t, i, n - had[i], ENTITY::IS_ENTITY_DEAD(me), TASK::IS_PED_BEING_ARRESTED(me), CAM::IS_SCREEN_FADED_OUT(), PLAYER::IS_SPECIAL_ABILITY_ACTIVE(me, 0) || PLAYER::IS_SPECIAL_ABILITY_ACTIVE(me, 1));
+        had[i] = n, at[i] = t;
+    }
+}
+
 // every word, with the reason for it
 void words(double t) {
     static int had[2];
@@ -417,7 +429,7 @@ void run(const std::string& line, const Ped& me) {
 void step(HMODULE module, const Ped& me, double t) {
     static ULONGLONG looked = 0;
     look(me), film(t);
-    words(t);
+    words(t), ends(me, t);
     if (g_log.is_open()) notice(me, t);
     if (g_listen) listen(t);
     if (GetTickCount64() - looked < 200) return;

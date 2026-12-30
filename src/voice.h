@@ -24,6 +24,7 @@ struct Now {                 // of one of them, this frame
     bool wanted = false;
     bool says = false;       // the game has this one say something
     bool talk = false;       // a conversation is on, or a phone call
+    bool own = false;        // and it's his turn in it
     bool read = false;       // somebody's subtitle came up, a passer-by's will do
     bool crowd = false;      // somebody close by is speaking
     bool busy = false;       // at a wardrobe, on the phone
@@ -57,6 +58,7 @@ public:
     bool line() const { return m_line; }
     bool fighting() const { return m_fight; }
     bool rushing() const { return m_rush; }
+    bool stopping() const { return m_time; }  // on the words he stops time with
     double quiet(double t) const { return t - m_talk; }  // since the last conversation
 private:
     Kind say(Kind k, double t);
@@ -70,7 +72,7 @@ private:
     Kind m_plan = kKinds;
     double m_due = 0;
     Now m_was;
-    bool m_dead = false, m_jumped = false, m_line = false, m_fight = false, m_open = false, m_new = true, m_stopped = false, m_rush = false;
+    bool m_dead = false, m_jumped = false, m_line = false, m_fight = false, m_open = false, m_new = true, m_stopped = false, m_rush = false, m_time = false;
     int m_swings = 0;
     double m_swing = -9;
     double m_hurt = -9, m_hit = -9, m_talk = -99, m_crowd = -99, m_from = 0, m_hot = -99, m_over = -99, m_next = 0, m_calm = 0, m_leapt = -9;
@@ -81,7 +83,7 @@ private:
     int m_lost = 0, m_most = 0;
     Now m_first;                     // when the fight began
     bool m_shot = false, m_rang = false;
-    double m_rushed = -99;
+    double m_rushed = -99, m_stop = -99, m_moves = -99;
     int m_rounds = 0;
 };
 

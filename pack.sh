@@ -8,7 +8,7 @@ rm -rf $Z dist/JojoSwap-$V.zip
 mkdir -p $Z/plugins/JojoSwap $Z/mods/stream/jojo $Z/mods/textures/jojo $Z/licenses
 cp build/cm/Release/JojoSwap.asi $Z/plugins/
 cp -r build/pack/*/ $Z/plugins/JojoSwap/
-cp assets/subtitles.ttf $Z/plugins/JojoSwap/
+cp assets/subtitles.ttf assets/tbc.png $Z/plugins/JojoSwap/
 cp build/stream/*.zdd build/stream/loading/*.ztd $Z/mods/stream/jojo/
 cp build/textures/*.dgtex $Z/mods/textures/jojo/
 cp README.md CHANGELOG.md LICENSE $Z/

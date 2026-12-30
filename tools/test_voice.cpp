@@ -28,6 +28,7 @@ struct Man {
 };
 
 int main() {
+    const auto punch = [](Man& a, double s, double every) { double next = a.t; for (const double e = a.t + s; a.t < e;) { a.n.punches = true, a.n.swing = a.t >= next; if (a.n.swing) next += every; if (a.step(0.05) != kKinds) a.left = 2; else a.left = std::max(a.left - 0.05f, 0.0f); } a.n.punches = a.n.swing = false; };
     { Man a; a.run(3600); check(a.all() == 0, "nothing happens, nothing is said"); }
     { Man a; a.n.pal = true; a.run(200); check(a.all() == 0, "quiet at first"); a.run(3400); check(a.said[Calm] >= 8 && a.said[Calm] <= 16 && a.all() == a.said[Calm], "with the other one there a word now and then"); }
     { Man a, b; a.n.pal = b.n.pal = true; for (int i = 0; i < 36000; i++) { a.n.other = b.left > 0, a.left = std::max(0.0f, a.left - 0.1f); if (a.step() != kKinds) a.left = 4; b.n.other = a.left > 0, b.left = std::max(0.0f, b.left - 0.1f); if (b.step() != kKinds) b.left = 4; }
@@ -43,10 +44,17 @@ int main() {
     { Man a; a.run(100); a.n.bump = true; a.step(); a.n.bump = false; a.run(3); const int one = a.said[Crash]; for (int i = 0; i < 6; i++) a.run(10), a.n.bump = true, a.step(), a.n.bump = false; a.run(3); check(a.said[Crash] <= 1 && one <= 1, "into a wall, and into the next, he says nothing"); }
     { int go = 0, crash = 0, fall = 0; for (int i = 0; i < 40; i++) { Man a; a.t += i * 7; a.run(120); a.n.car = true; a.run(5); go += a.said[Go]; a.run(5); a.n.bump = true; a.step(); a.n.bump = false; a.run(5); crash += a.said[Crash]; a.n.car = false; a.run(20); a.n.fell = true; a.step(); a.n.fell = false; a.run(5); fall += a.said[Fall]; }
       check(go > 18 && go < 40 && crash > 20 && crash < 40 && fall > 20 && fall < 40, "off he drives, crashes and falls, most of the time with a word: " + std::to_string(go) + " " + std::to_string(crash) + " " + std::to_string(fall)); }
-    { Man a; a.step(); a.n.slow = true; check(a.step() == Time, "time stops"); a.run(5); a.n.slow = false; a.run(1); check(a.said[Resume] <= 1, "and moves again"); a.n.slow = true; a.run(3); check(a.said[Time] == 1, "not each time"); }
+    { Man a; a.step(); a.n.slow = true; check(a.step() == Time, "time stops"); a.run(5); a.n.slow = false; a.run(1); check(a.said[Resume] <= 1, "and moves again"); a.n.slow = true; a.run(1); check(a.said[Time] == 1, "not when he only just did"); a.n.slow = false; a.run(5); a.n.slow = true; check(a.step() == Time, "but the next time"); }
     { int n = 0; for (int i = 0; i < 40; i++) { Man a; a.t += i * 7; a.step(); a.n.slow = true; a.run(5); a.n.slow = false; a.run(3); n += a.said[Resume]; } check(n > 8 && n < 32, "he says so half the time: " + std::to_string(n)); }
     { Man a; a.step(); a.n.sneaks = a.n.pal = a.n.aims = true; a.run(900); a.n.melee = true; a.run(3); a.n.downs++, a.n.hits++; a.n.melee = false; a.run(8); check(a.all() == a.said[Hit], "not a word while he sneaks"); a.n.slow = true; check(a.step() == Time, "but time still stops"); }
     { Man a; a.step(); a.n.hot = true, a.n.foes = 1; a.run(60); const int first = a.all(); a.run(60); a.run(60); const int later = a.all() - first; a.run(0); check(later < first * 2, "less of it in a long one: " + std::to_string(first) + " " + std::to_string(later)); }
+    { Man a; a.step(); a.n.read = a.n.talk = a.n.other = a.n.crowd = a.n.says = a.n.hot = a.n.busy = a.n.hidden = true; a.run(20); const int had = a.all(); a.n.slow = true; check(a.step() == Time && !had, "whoever else is talking");
+      a.left = 3; for (int i = 0; i < 20; i++) { a.n.health -= 5, a.n.swing = true; check(a.step() == kKinds && !a.stop, "all of it, hurt or not"); } a.n.own = true; a.step(); check(a.stop && !a.m.stopping(), "until it's his turn in a conversation"); }
+    { Man a; a.step(); a.n.own = a.n.says = a.n.talk = a.n.slow = true; a.run(1); check(a.all() == 0, "not in the middle of his own words"); a.n.own = a.n.says = false; check(a.step() == Time, "right after them"); }
+    { Man a; a.step(); a.n.own = a.n.says = a.n.talk = a.n.slow = true; a.run(5); a.n = {}, a.n.health = 200, a.n.slow = true; a.run(3); check(a.said[Time] == 0, "but not seconds late"); }
+    { Man a; a.step(); punch(a, 4, 0.3); check(a.m.rushing(), "at it"); a.left = 2, a.n.slow = true; check(a.step() == Time && !a.m.rushing(), "time stops in the middle of an ORA ORA"); }
+    { Man a; a.lines = false; a.step(); a.n.slow = true; a.run(3); check(a.all() == 0, "not with grunts only"); }
+    { Man a; a.step(); a.n.slow = true; a.step(); a.m.rest(a.t); a.n.slow = false; a.run(3); check(a.said[Resume] == 0, "nothing of it after a scene"); }
     { Man a; a.n.slow = true; a.run(5); a.n.slow = false; a.run(5); check(a.all() == 0, "nor if it was stopped when he came"); }
     { Man a; a.step(); a.n.hot = true; a.run(4); a.n.share = 0.2f; a.run(1.5); check(a.said[Edge] == 1, "badly hurt"); a.n.pal = true, a.n.palhurt = true; a.run(1.5); check(a.said[PalHurt] == 1, "the other one is"); }
     { Man a; a.n.still = true; a.run(600); check(a.said[Wait] == 1 && a.all() == 1, "waits a long time"); }
@@ -71,6 +79,7 @@ int main() {
         all[0].at = 900, all[0].said = 1; check(text(Calm).empty() && text(Wait).empty() && text(Calm, 2800) == "Hey.", "nothing twice till much later"); all[0].said = 3; check(text(Calm, 2800).empty() && text(Calm, 6400) == "Hey.", "and later still each time");
         check(text(Shot) == "D" && text(Gang) == "D" && text(Praise).empty() && text(Chase).empty() && text(Flee).empty(), "nothing that doesn't fit");
         all[4].at = 990, all[4].said = 3; check(text(Time) == "E", "but time may stop often");
+        { std::vector<Line> w(3); read("a\ttime\tStar Platinum, The World!", &w[0]), read("b\ttime\tI stopped time...", &w[1]), read("c\ttime\tI stopped time...", &w[2]); int n_ = 0; for (uint32_t i = 0; i < 400; i++) { Line* l = choose(w, Time, n, 1000 + i * 9, i * 7919); n_ += l == &w[0], spoken(w, *l, 1000 + i * 9); } check(n_ > 280 && n_ < 340, "THE WORLD most of the time: " + std::to_string(n_)); }
         std::vector<Line> y(5);
         read("a\taway yare\tYare yare.", &y[0]), read("b\taway yare\tYare yare.", &y[1]), read("c\taway yare\tWhat a pain.", &y[2]), read("d\taway\tNot bad.", &y[3]), read("e\tcrash yare\tHere we go.", &y[4]);
         int d = 0; for (uint32_t i = 0; i < 300; i++) d += choose(y, Away, n, 1000, i)->text == "Not bad.";
@@ -100,7 +109,6 @@ int main() {
     { Man a; a.step(); a.n.dead = true, a.n.health = 0; check(a.step() == Dead && a.step() == kKinds, "dies once"); a.n = {}, a.n.health = 200; a.run(3); check(a.all() == 1, "gets up"); a.n.back = true; a.step(); a.n.back = false; a.run(8); check(a.said[Back] == 1, "and has something to say about it"); }
     { Man a; a.step(); a.m.rest(a.t); a.n.health = 90; check(a.step() == kKinds, "what a scene does to him doesn't hurt"); a.run(18); check(a.all() == 0, "nor does he comment on it"); }
 
-    const auto punch = [](Man& a, double s, double every) { double next = a.t; for (const double e = a.t + s; a.t < e;) { a.n.punches = true, a.n.swing = a.t >= next; if (a.n.swing) next += every; if (a.step(0.05) != kKinds) a.left = 2; else a.left = std::max(a.left - 0.05f, 0.0f); } a.n.punches = a.n.swing = false; };
     { Man a; a.step(); punch(a, 2.5, 0.35); check(a.all() == 0, "a few punches are a few punches"); a.run(3); punch(a, 7, 0.35); check(a.said[Rush] == 2 && a.all() == 2, "ORA ORA ORA when he keeps at it");
       a.run(0.6); check(a.m.rushing() && !a.stop, "a breath"); a.left = 3; a.run(2); check(a.m.rushing() && !a.stop, "says all of it when he stops"); a.left = 0; a.step(); check(!a.m.rushing() && !a.stop && !a.m.line(), "and then silence"); const int had = a.all(); a.run(10); check(a.all() == had, "nothing after it"); punch(a, 9, 0.3); check(a.all() == had, "nor right again"); a.run(60); punch(a, 30, 0.3); check(a.said[Rush] == had + 3 && !a.m.rushing(), "later again, three and enough"); }
     { Man a; a.step(); punch(a, 12, 1.3); check(a.all() == 0, "not for slow ones"); a.lines = false; punch(a, 5, 0.3); check(a.said[Rush] == 0, "nor with grunts only"); }
@@ -138,7 +146,7 @@ int main() {
     wchar_t path[MAX_PATH] = {};
     GetModuleFileNameW(nullptr, path, MAX_PATH);
     const std::wstring dir = std::wstring(path).substr(0, std::wstring(path).find_last_of(L'\\')) + L"\\JojoSwap";
-    CreateDirectoryW(dir.c_str(), nullptr), CreateDirectoryW((dir + L"\\test").c_str(), nullptr), CreateDirectoryW((dir + L"\\gang").c_str(), nullptr);
+    CreateDirectoryW(dir.c_str(), nullptr), CreateDirectoryW((dir + L"\\test").c_str(), nullptr), CreateDirectoryW((dir + L"\\gang").c_str(), nullptr), CreateDirectoryW((dir + L"\\stop").c_str(), nullptr);
     if (FILE* f = _wfopen((dir + L"\\test\\lines.txt").c_str(), L"wb")) fputs("line_000.wav\tstart\tYare yare.\nline_001.wav\tstart\tOut of my way.\n", f), fclose(f);
     install(nullptr);
     check(clips("test") == 2, "finds the lines");
@@ -150,6 +158,20 @@ int main() {
     g_long = 3, play(0.5), check((g_text == "Yare yare." || g_text == "Out of my way.") && g_shown == 1, "his line and what it says");
     play(0.5), check(!g_cleared, "his own subtitle doesn't stop him"); g_subs++, play(0.3), check(!g_cleared, "nor does a passer-by's");
     fake::natives[0x0FE6A1905D353621] = [](const fake::Args&) { return fake::Ret{1}; }, play(0.3), check(g_cleared == 1, "a conversation does"), fake::natives.erase(0x0FE6A1905D353621);
+    // focus is in one of two slots
+    {
+        const auto was = fake::natives;
+        const int shown = g_shown, cleared = g_cleared;
+        const uint64_t focus = [&] { fake::id = 0; (void)PLAYER::IS_SPECIAL_ABILITY_ACTIVE(Entity{}, 0); return fake::id; }();
+        if (FILE* f = _wfopen((dir + L"\\stop\\lines.txt").c_str(), L"wb")) fputs("a\ttime\tThe World!\n", f), fclose(f);
+        for (int slot = 0; slot < 2; slot++) {
+            leave(0), fake::natives.clear(), g_text.clear(), g_long = 2, g_left = 0;
+            const auto stop = [&](double s) { for (const double e = t + s; t < e; t += 0.1) around(me, false, false, t), step(0, me, "stop", set, t); };
+            stop(1), fake::natives[focus] = [slot](const fake::Args& a) { return fake::Ret{a.num(2) == slot}; };
+            check(g_text.empty(), "time goes on"), stop(0.3), check(g_text == "The World!", "and stops, slot " + std::to_string(slot));
+        }
+        leave(0), g_text.clear(), g_long = g_left = 0, fake::natives = was, g_shown = shown, g_cleared = cleared;
+    }
     // in the middle of a fight he talks to somebody who has nothing to do with it
     {
         const auto was = fake::natives;

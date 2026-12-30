@@ -11,6 +11,7 @@ int main() {
     check(settings::parse("voice = full\nremarks = 0\n").voice == Settings::On && settings::parse("remarks = 0").remarks == 0, "an ini from before");
     check(settings::parse("name_colour = 00ff80").colour == 0x00FF80 && !settings::parse("name_colour = pink").wrong.empty(), "a colour of his own");
     check(!settings::parse("cast = off").cast && !settings::parse("cal = off").cast && settings::parse("cast = off").wrong.empty(), "the others");
+    check(!settings::parse("to_be_continued = off").ending && b.ending && a.ending && settings::parse("to_be_continued = off").wrong.empty(), "the arrow");
     printf("%d failed\n", fake::bad);
     return fake::bad != 0;
 }

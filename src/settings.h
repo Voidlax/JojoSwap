@@ -12,6 +12,7 @@ struct Settings {
     int outfit = 1;     // hers, 1..12
     Voice voice = On;
     bool subtitles = true;
+    bool ending = true;  // the arrow
     uint32_t colour = 0xFF74A6;  // of the name in them, COLOR_MISSION_STORY
     float remarks = 240; // seconds between two, 0 none
     float sound = 80;

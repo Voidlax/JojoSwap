@@ -12,6 +12,7 @@
 #include "settings.h"
 #include "sound.h"
 #include "subs.h"
+#include "tbc.h"
 #include "voice.h"
 
 #include <algorithm>
@@ -41,7 +42,7 @@ void scriptMain() {
         }
         return;
     }
-    settings::install(g_module), outfits::install(g_module), voice::install(g_module), subs::install(g_module);
+    settings::install(g_module), outfits::install(g_module), voice::install(g_module), subs::install(g_module), tbc::install(g_module);
     const bool kit = kits::install(), look = dress::install(), shut = closet::install(), heard = sound::install(), named = names::install(g_module);
     char line[160];
     snprintf(line, sizeof line, "JojoSwap: loaded. Kits %s, clothes %s, wardrobe %s, sound %s, names %s, clips %d %d %d %d", kit ? "on" : "OFF", look ? "on" : "OFF",
@@ -61,14 +62,15 @@ void scriptMain() {
             if (settings::reload()) sound::volume(settings::now().sound / 100), names::on(settings::now().names, settings::now().cast);
         }
         plate::step(t);
+        if (const int now = MISC::GET_GAME_TIMER(); now != timer) timer = now, moved = t;
+        const bool paused = t - moved > 0.3;
+        tbc::step(settings::now().ending, paused, t);
         const Ped me = PLAYER::PLAYER_PED_ID();
         if (!me.valid() || !ENTITY::DOES_ENTITY_EXIST(me)) { voice::leave(0), voice::leave(1); continue; }
         body::Scene s;
         s.me = me, s.who = outfits::who(me);
         s.story = vh::invoke<BOOL>(0x5729033625EDA6F2) || STREAMING::IS_PLAYER_SWITCH_IN_PROGRESS() || CAM::IS_SCREEN_FADED_OUT();
         const float turn = CAM::GET_FINAL_RENDERED_CAM_ROT(2).z;
-        if (const int now = MISC::GET_GAME_TIMER(); now != timer) timer = now, moved = t;
-        const bool paused = t - moved > 0.3;
         if (!paused) sound::listen({vec(CAM::GET_FINAL_RENDERED_CAM_COORD()), {std::cos(turn), std::sin(turn), 0}});
         dev::step(g_module, me, t);
         if (!s.story) outfits::tick(me, s.who, t);

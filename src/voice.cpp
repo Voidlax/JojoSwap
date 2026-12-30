@@ -170,7 +170,7 @@ Kind Mouth::say(Kind k, double t) {
     return k;
 }
 void Mouth::rest(double t) {
-    m_talk = t, m_health = -1, m_line = m_fight = m_open = m_stopped = m_rush = m_rang = false, m_swings = 0, m_calm = std::max(m_calm, t - 30);
+    m_talk = t, m_health = -1, m_line = m_fight = m_open = m_stopped = m_rush = m_time = m_rang = false, m_swings = 0, m_stop = m_moves = -99, m_calm = std::max(m_calm, t - 30);
     m_plan = kKinds, m_new = true;
 }
 void Mouth::happens(Kind k, double t) {
@@ -184,7 +184,7 @@ void Mouth::happens(Kind k, double t) {
 bool Mouth::may(Kind k, const Now& now, float every, double t) const {
     if (now.other || t - m_talk < 4) return false;
     const int rank = kRules[k].rank;
-    if (now.sneaks && k != Time && k != Resume) return false;
+    if (now.sneaks) return false;
     if (rank == 2) return true;
     if (m_fight) return rank && t > m_next;
     if (now.busy || now.hidden || t - m_crowd < 0.6) return false;
@@ -257,8 +257,11 @@ void Mouth::see(const Now& now, bool hot, float every, double t) {
     if (t - m_marked > 3) m_mark = now.share, m_marked = t;
     if (now.share < 0.35f && was.share >= 0.35f && hot) happens(Edge, t);
 
-    if (now.slow && !was.slow) happens(Time, t);
-    if (!now.slow && was.slow) { if (m_stopped && t - m_last[Time] > 2) happens(Resume, t); m_stopped = false; }
+    if (now.slow && !was.slow && t - m_last[Time] > 8) m_stop = t;
+    if (!now.slow && was.slow) {
+        if (m_stopped && t - m_last[Time] > 2 && roll(0, 1) < 0.5) m_moves = t;
+        m_stop = -99, m_stopped = false;
+    }
 }
 
 Kind Mouth::step(const Now& now, float left, double t, bool lines, float every, bool* stop) {
@@ -272,14 +275,14 @@ Kind Mouth::step(const Now& now, float left, double t, bool lines, float every, 
     m_health = now.health;
     const bool died = now.dead && !m_dead, jumped = now.jumps && !m_jumped, real = now.says || now.talk || now.read;
     m_dead = now.dead, m_jumped = now.jumps;
-    if (left <= 0) m_line = false;
+    if (left <= 0) m_line = m_time = false;
     if (now.swing) m_swings = t - m_swing < 1 ? m_swings + 1 : 1, m_swing = t;
     if (real) m_talk = t;
     if (now.crowd) m_crowd = t;
     if (now.other) m_calm = std::max(m_calm, t);  // the two of them share the pauses
     if (now.home) every *= 2;
     if (now.terse) every *= 1.5f;
-    if (died) return m_line = m_fight = m_open = m_rush = false, m_plan = kKinds, Dead;
+    if (died) return m_line = m_fight = m_open = m_rush = m_time = false, m_plan = kKinds, m_stop = m_moves = -99, Dead;
     if (now.dead) return m_was = now, kKinds;
 
     const bool hot = now.hot || now.melee || (now.hits > m_was.hits && !now.car);
@@ -309,6 +312,17 @@ Kind Mouth::step(const Now& now, float left, double t, bool lines, float every, 
         } else if (hits > 0 && lasted > 3) happens(Spared, t);
     }
 
+    // stopping time goes over everything but himself
+    if (lines && now.slow && t - m_stop < 3 && !now.own) {
+        m_stop = -99, m_plan = kKinds, m_swings = 0, m_rush = false, m_time = m_stopped = true;
+        return say(Time, t);
+    }
+    if (lines && t - m_moves < 2.5 && left <= 0 && !now.own && !now.talk) return m_moves = -99, m_time = true, say(Resume, t);
+    if (m_time) {
+        if (now.own) *stop = left > 0, m_line = m_time = false;
+        return kKinds;
+    }
+
     if (m_rush ? now.talk : now.says || (now.talk && m_line)) {  // theirs comes first
         *stop = left > 0;
         if (m_rush) m_swings = 0, m_rushed = t;
@@ -325,11 +339,11 @@ Kind Mouth::step(const Now& now, float left, double t, bool lines, float every, 
     if (lost >= 3 && t - m_hurt > 0.7) return m_hurt = t, m_line = false, Hurt;
     if (m_plan != kKinds && t - m_due > kRules[m_plan].keep) m_plan = kKinds;
     const bool due = m_plan != kKinds && t >= m_due;
-    if (now.talk || now.read || (left > 0 && !(due && m_plan == Time))) return kKinds;
+    if (now.talk || now.read || left > 0) return kKinds;
 
     if (lines && due && may(m_plan, now, every, t)) {
         const Kind k = m_plan;
-        m_plan = kKinds, m_stopped |= k == Time;
+        m_plan = kKinds;
         return say(k, t);
     }
     if (lines && hot && !now.sneaks && !now.other && t - m_talk > 4 && t > m_next) {
@@ -371,11 +385,16 @@ Line* choose(std::vector<Line>& all, Kind k, const Now& now, double t, uint32_t 
     const Kind other = k == Gang || k == Shot ? Start : k == Last ? Down : k == Easy || k == Hard ? Win : (k == Drive || k == Wait) && now.pal ? Calm : k == Busted ? Back : kKinds;
     double yare = -1e9;
     for (const Line& l : all) if (l.yare) yare = std::max(yare, l.at);
+    // THE WORLD three times out of four
+    const auto world = [](const Line& l) { return l.text.find("World") != std::string::npos; };
+    const bool loud = k == Time && dice % 4 && std::any_of(all.begin(), all.end(), [&](const Line& l) { return (l.when & bit(Time)) && world(l); });
+    if (k == Time) dice /= 4;
     for (const uint64_t want : {bit(k), bit(other)}) {
         std::vector<std::vector<Line*>> fit;  // the same words are one line, however many times they were recorded
         for (Line& l : all) {
             if (!(l.when & want) || ((l.pal & want) && !now.pal) || ((l.night & want) && !now.night) || ((l.dawn & want) && !now.dawn)) continue;
             if (k != Time && k != Resume && k != Rush && t - l.at < kAgain * std::clamp(l.said, 1, 4)) continue;
+            if (loud && !world(l)) continue;
             if (l.yare && k != Rush && t - yare < kYare) continue;
             if (k == Strike && (l.when & bit(Rush))) continue;  // not for a single kick
             const auto same = std::find_if(fit.begin(), fit.end(), [&](const auto& f) { return f[0]->key == l.key; });
@@ -483,7 +502,7 @@ void step(int slot, const Ped& ped, const char* who, const Settings& set, double
     now.read = t - g_around.read < 2;
     now.talk |= PED::IS_PED_SWIMMING_UNDER_WATER(ped) != 0;
     now.crowd = g_around.crowd, now.sneaks = !now.hot && sneaks(s, ped, t);
-    now.says = aloud;
+    now.says = aloud, now.own = aloud && (meant || heard || now.busy);
     const int most = ENTITY::GET_ENTITY_MAX_HEALTH(ped, TRUE), least = most >= 200 ? 100 : 0;
     now.share = most > least ? std::clamp(static_cast<float>(now.health - least) / (most - least), 0.0f, 1.0f) : 1;
     const Speaker& o = g_who[1 - slot];
@@ -516,14 +535,14 @@ void step(int slot, const Ped& ped, const char* who, const Settings& set, double
     }
     if (s.fresh && !g_around.menu) now.dressed = true, s.fresh = false;
     now.still = !car && TASK::IS_PED_STILL(ped);
-    now.slow = slot == 0 && PLAYER::IS_SPECIAL_ABILITY_ACTIVE(ped, 0);
+    now.slow = slot == 0 && (PLAYER::IS_SPECIAL_ABILITY_ACTIVE(ped, 0) || PLAYER::IS_SPECIAL_ABILITY_ACTIVE(ped, 1));
     now.punches = PED::IS_PED_PERFORMING_MELEE_ACTION(ped, -1, 0) != 0, now.swing = swings(s, slot, now.punches, t);
     now.home = INTERIOR::GET_INTERIOR_FROM_ENTITY(ped) != 0;
     now.hidden = CAM::IS_CINEMATIC_IDLE_CAM_RENDERING() != 0;
     const int hour = CLOCK::GET_CLOCK_HOURS();
     now.night = hour >= 21 || hour < 5, now.dawn = hour == 4 || hour == 5;
     // what he shouts in a fight without anybody talking to him
-    if (aloud && !now.talk && !deal && (s.mouth.rushing() || (now.hot && s.mouth.quiet(t) > 20 && s.mouth.fighting())) && AUDIO::IS_AMBIENT_SPEECH_PLAYING(ped))
+    if (aloud && !now.talk && !deal && (s.mouth.rushing() || s.mouth.stopping() || (now.hot && s.mouth.quiet(t) > 20 && s.mouth.fighting())) && AUDIO::IS_AMBIENT_SPEECH_PLAYING(ped))
         AUDIO::STOP_CURRENT_PLAYING_AMBIENT_SPEECH(ped, 1), now.says = false, s.cut++;
     const V3 at{p.x, p.y, p.z + 0.6f};
     sound::move(s.plays, at);
@@ -532,6 +551,7 @@ void step(int slot, const Ped& ped, const char* who, const Settings& set, double
     if (stop) cut(s);
     else if (s.mouth.line() && sound::left(s.plays) > 0) s.spoke = t;
     if (k == kKinds) return;
+    if (k == Time && aloud && !now.own && AUDIO::IS_AMBIENT_SPEECH_PLAYING(ped)) AUDIO::STOP_CURRENT_PLAYING_AMBIENT_SPEECH(ped, 1);
     Clips& c = clipsOf(who);
     const uint32_t dice = static_cast<uint32_t>(t * 1000) * 2654435761u >> 12;
     s.last = k;

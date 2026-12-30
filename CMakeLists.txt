@@ -27,6 +27,7 @@ module_test(subs src/subs.cpp)
 module_test(names src/names.cpp)
 module_test(outfits src/outfits.cpp)
 module_test(plate src/plate.cpp)
+module_test(tbc src/tbc.cpp)
 
 file(GLOB PLUGIN src/*.cpp)
 foreach(kind JojoSwap JojoSwapDev)
