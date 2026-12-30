@@ -1,0 +1,29 @@
+#include "fake.h"
+#include "names.h"
+#include <fstream>
+using fake::check;
+extern "C" void* patternFind(const char*, int*) { return nullptr; }
+extern "C" int hookInstall(HMODULE, void*, void*, void**, const void*, int) { return 0; }
+static std::string to(const char* s) { std::string o = "same"; return names::swap(s, &o) ? o : "same"; }
+int main(int n, char** a) {
+    if (n > 1) {
+        std::ifstream in(a[1], std::ios::binary);
+        for (std::string s, o; std::getline(in, s);) if (names::swap(s.c_str(), &o)) printf("%s\t%s\n", s.c_str(), o.c_str());
+        return 0;
+    }
+    check(to("Jason and Lucia") == "Jotaro and DIO", "both");
+    check(to("~b~Jason~s~'s, LUCIA.") == "~b~Jotaro~s~'s, DIO.", "with colours around");
+    check(to("~BLIP_PICKER_JASON~ Jason") == "~BLIP_PICKER_JASON~ Jotaro", "leaves the icons");
+    check(to("~BLIP_PICKER_LUCIA~") == "same" && to("") == "same" && to("Jaso") == "same" && to("Luci") == "same", "nothing to change");
+    check(to("@LuciaCaminos @JasonDuval(_ph)") == "@DIOBrando @JotaroKujo(_ph)", "handles");
+    check(to("@Jason_TheHellHound @JasonErudo849 @JayOctopus Jay Norris St. Lucia Lighthouse, Blue Jay, Luckett, jaywalker") == "same", "somebody else");
+    check(to("Jay, Lu's here") == "JoJo, DIO's here" && to("Lu") == "DIO" && to("Hey J, Sweaty J") == "Hey JoJo, Sweaty J", "short ones");
+    check(to("Miss Caminos \xE2\x80\x93 Mr. Duval") == "Mr. Brando \xE2\x80\x93 Mr. Kujo" && to("Lorena Caminos") == "same", "surnames");
+    check(to("Lucia\xE2\x80\x94wait") == "DIO\xE2\x80\x94wait" && to("\xE2\x80\x9CLu\xE2\x80\x9D") == "\xE2\x80\x9C" "DIO\xE2\x80\x9D", "next to dashes and quotes");
+    check(to("Luciano, Jasons") == "Luciano, Jotaros", "other people keep theirs");
+    const char* stores = names::card("Rob 3 stores in a day without dying or being arrested.");
+    check(stores && std::string(stores).find("Rob 3 stores in a day") != std::string::npos, "a card");
+    check(!names::card("Jason and Lucia") && !names::card(""), "not a card");
+    printf("%d failed\n", fake::bad);
+    return fake::bad != 0;
+}

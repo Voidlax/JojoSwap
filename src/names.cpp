@@ -1,0 +1,124 @@
+#include "main.h"
+#include "names.h"
+
+#include <array>
+#include <atomic>
+#include <cstring>
+#include <mutex>
+#include <unordered_map>
+
+namespace names {
+namespace {
+struct Words { char head[24]; const char* text; };
+using Get = bool (*)(void*, void*, Words*, void*);
+
+struct Name { const char *is, *becomes; };
+// first hit wins, nothing on the right = somebody or something else
+constexpr Name kNames[] = {
+    {"Jason_The", nullptr}, {"Blue Jay", nullptr}, {"blue jay", nullptr}, {"Scrub Jay", nullptr}, {"scrub jay", nullptr},
+    {"Stevie Jay", nullptr}, {"Jay Norris", nullptr}, {"St. Lucia", nullptr}, {"Lorena Caminos", nullptr},
+    {"Mia Caminos", nullptr}, {"Caminos Associates", nullptr},
+    {"LUCIA CAMINOS", "DIO BRANDO"}, {"JasonDuval", "JotaroKujo"}, {"LuciaCaminos", "DIOBrando"},
+    {"Jason", "Jotaro"}, {"JASON", "JOTARO"}, {"jason", "jotaro"}, {"Lucia", "DIO"}, {"LUCIA", "DIO"}, {"lucia", "dio"},
+    {"Luciaaaa", "DIOOOO"}, {"Luuuuuuu", "DIOOOOOO"}, {"Lu-Chia", "Dee-Oh"}, {"Lu-see-uh", "Dee-oh"},
+    {"Lucita", "Diocito"}, {"Lulu-Jane", nullptr}, {"Lulu", "DiDi"}, {"Lu Lu", "DiDi"}, {"Lu", "DIO"}, {"LU!", "DIO!"}, {"lu", "dio"},
+    {"Ms. Caminos. She'll", "Mr. Brando. He'll"}, {"Miss Caminos", "Mr. Brando"}, {"Ms. Caminos", "Mr. Brando"}, {"Caminos", "Brando"},
+    {"Duval", "Kujo"}, {"DUVAL", "KUJO"},
+    {"Jay-Jay", "JoJo"}, {"Jaybird", "JoJobird"}, {"Jay", "JoJo"}, {"jay", "jojo"}, {"RUNNIG JAY", "RUNNIG JOJO"},
+    {"Hey J,", "Hey JoJo,"}, {"J, where", "JoJo, where"}, {"J said", "JoJo said"}, {"said to J,", "said to JoJo,"},
+    {"hustle J", "hustle JoJo"}, {"Nice J!", "Nice JoJo!"}, {"prank J", "prank JoJo"}, {"text ever J", "text ever JoJo"},
+    {"ass, J?", "ass, JoJo?"}, {"J! You came", "JoJo! You came"},
+};
+constexpr auto kFirst = [] {
+    std::array<bool, 256> is{};
+    for (const Name& n : kNames) is[static_cast<unsigned char>(n.is[0])] = true;
+    return is;
+}();
+
+bool letter(unsigned char c) { return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= 0xC3 && c <= 0xC9); }
+const Name* find(const char* p) {
+    for (const Name& n : kNames) {
+        const size_t len = strlen(n.is);
+        if (strncmp(p, n.is, len)) continue;
+        const char* e = p + len;
+        if (!n.becomes || !letter(e[-1])) return &n;
+        if (*e == 's') e++;
+        if (!letter(*e) && *e != '_' && !(*e >= '0' && *e <= '9')) return &n;
+    }
+    return nullptr;
+}
+
+struct Card { uint64_t was; const char* now; };
+constexpr Card kCards[] = {
+#include "cards.inc"
+};
+
+uint64_t key(const char* s) {
+    uint64_t h = 0xcbf29ce484222325;
+    for (; *s; s++) h = (h ^ static_cast<unsigned char>(*s)) * 0x100000001b3;
+    return h;
+}
+
+Get g_get = nullptr;
+std::atomic<bool> g_on{true};
+std::atomic<int> g_asked{0};
+std::mutex g_lock;
+// never freed, the game keeps the pointers
+auto& g_made = *new std::unordered_map<std::string, std::string>;
+
+bool onGet(void* self, void* b, Words* out, void* d) {
+    const bool ok = g_get(self, b, out, d);
+    g_asked++;
+    std::string s;
+    if (!ok || !g_on || !out || !out->text) return ok;
+    if (const char* now = card(out->text)) {
+        out->text = now;
+        return ok;
+    }
+    if (!swap(out->text, &s)) return ok;
+    std::lock_guard hold(g_lock);
+    out->text = g_made.try_emplace(out->text, std::move(s)).first->second.c_str();
+    return ok;
+}
+}  // namespace
+
+const char* card(const char* text) {
+    static const auto& all = *[] {
+        auto* m = new std::unordered_map<uint64_t, const char*>;
+        for (const Card& c : kCards) m->emplace(c.was, c.now);
+        return m;
+    }();
+    const auto it = all.find(key(text));
+    return it == all.end() ? nullptr : it->second;
+}
+
+bool swap(const char* text, std::string* out) {
+    const char* from = text;
+    bool any = false;
+    for (const char* p = text; *p;) {
+        // BLIP_PICKER_JASON is an icon
+        const bool start = p == text || (!letter(p[-1]) && p[-1] != '_' && (p - text < 2 || (p[-1] & 0xC0) != 0x80 || !letter(p[-2]) || (p[-2] & 0x80) == 0));
+        const Name* hit = start && kFirst[static_cast<unsigned char>(*p)] ? find(p) : nullptr;
+        if (!hit) { p++; continue; }
+        const size_t len = strlen(hit->is);
+        if (!hit->becomes) { p += len; continue; }
+        if (!any) out->clear();
+        out->append(from, p).append(hit->becomes);
+        from = p += len, any = true;
+    }
+    if (any) out->append(from);
+    return any;
+}
+
+bool install(HMODULE module) {
+    int n = 0;
+    void* at = patternFind("48 8B 41 08 C5 F8 57 C0 49 89 40 18 C4 C1 78 11 00 66 41 C7 40 10 00 00 48 83 79 08 00 0F 95 C0 C3", &n);
+    return at && n == 1 && hookInstall(module, at, reinterpret_cast<void*>(&onGet), reinterpret_cast<void**>(&g_get), nullptr, 0) > 0;
+}
+void on(bool yes) { g_on = yes; }
+int asked() { return g_asked; }
+int count() {
+    std::lock_guard hold(g_lock);
+    return static_cast<int>(g_made.size());
+}
+}  // namespace names

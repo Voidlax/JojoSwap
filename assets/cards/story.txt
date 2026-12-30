@@ -1,0 +1,182 @@
+4745F038 A mod shop of custom parts and American muscle. Men drive in with a car and drive out with a declaration of war.
+805CB653 The spirit can be trained! At certain spots around Leonida, both Jotaro and DIO can meditate to extend their focus ~BLIP_STYLE_PSI_SPECIAL_ABILITY~~n~~n~~b~Tip:~b~ One second in that world is won with hours in this one. Seek out tranquil, secluded places.
+50075784 Jotaro and DIO can each carry up to ~b~$20,000~b~ in pocket cash, accepted by most businesses for smaller purchases.~n~~n~~b~Tip:~b~ To be ~b~wasted~b~ or ~b~busted~b~ is to lose every dollar of it. That is the weight a man agrees to when he fills his pockets.
+2B2E8BC0 Once a weapon is owned, Jotaro and DIO may each modify their own version of it. Mods and ammo are never shared. These two have shared a century of blood, and that was already too much.
+6D8D548D Two men, two pairs of lungs! Maintain Cardio Level 4 with Jotaro and DIO simultaneously for 5 consecutive days.
+D91A04F3 The body is a temple of violence! Maintain Strength Level 4 with Jotaro and DIO simultaneously for 5 consecutive days.
+89169259 A classic pistol with a custom grip. The name engraved on it is Jotaro. Whoever reads it up close has already lost. Ultimate Edition reward.
+05803B60 A custom pistol whose unique grip carries three letters. D. I. O. Remember them, they are the last thing you'll read. Ultimate Edition reward.
+C84C1AFA A '77 Imponte Phoenix, once the property of a weed dealer. It sat in a police impound until the day Jotaro and Cal decided it had served its sentence.
+664F2DB9 A '90 Annis Elegy wearing a design straight off a Japanese page. Jotaro and Yago built it for street racing, and it looks like it knows its own theme song.
+C0BA6E4D This path isn't Jotaro's to walk. The task can only be started by DIO.
+F50E9964 Fate has not called DIO here. This task can only be started by Jotaro.
+CD596A9D New beard style unlocked for Jotaro, at any salon. He'll sit down, say four words, and close his eyes until it's over.
+4EB24DB1 A new hairstyle has been unlocked for Jotaro at any salon. The barber will ask about the hat. There is no answer to that question.
+E506EF8B What suits a king changes with the age! A new hairstyle has been unlocked for DIO, available at any salon.
+0C75449F In Cairo it was green on the lips. A new makeup style has been unlocked for DIO, available at any salon.
+EF709025 Jotaro has his notifications turned off. Call, write, shout, it's all the same to him.
+0B16C771 DIO doesn't wish to be summoned. He has his notifications turned off.
+414389ED "Gym. You coming or not?" Jotaro has invited you.
+CD714D91 DIO has invited you to the gym. A hundred years in a box, and he has never missed a session since.
+6764A5B6 You didn't dare fold them. DIO's clothes were moved to your trunk, laid out flat, and can be picked up anytime.
+DDA6EAA7 What was never yours will not stay! Unowned vehicles ~BLIP_STYLE_TEMPORARY_VEHICLE~ parked at Jotaro's house won't be saved.
+C1606201 No Stand required, only an honest mechanic. Jotaro's ~1~ is being repaired and will be returned to his house soon.
+C58EABA0 The cops identified DIO's vehicle and impounded it! They have laid hands on what belongs to DIO, and it sits behind a chain fence. Go and take it back.
+D12095EC The relationship between Jotaro and DIO has fallen to ~1~ ~2b~ An old wound is opening along a very old scar. Spend time together to close it.
+730E955A He won't admit it, but he remembers. Some actions and tasks build your relationship ~BLIP_EMOJI_RELATIONSHIP_INC_POSITIVE_STATIC~ with DIO.
+90F8228C Eight planks! Forty screws! Instructions in a language neither of you has seen in a century of life! Assemble the furniture with DIO.
+59CD64C8 "Higher," said DIO, and kept saying it until there were no more stairs. He suggests the rooftop bar at Ocean Bay Apartments.
+32E0A259 "The roof. Ocean Bay Apartments. They've got a bar." That was the entire invitation, and for Jotaro it was a long one.
+ACD448F1 Arrange a flower delivery to the house for DIO. No roses with thorns. There was an incident with a vine.
+EFF98EA2 Have flowers delivered to the house for DIO. No roses with thorns. There was an incident with a vine.
+061C4099 They've destroyed a mansion, a bridge and most of downtown Cairo between them. Today, for the first time, Jotaro and DIO improve a home.
+91E458ED It is done. Jotaro has become ~b~irredeemable ~BLIP_EMOJI_TEMPERAMENT_IRREDEEMABLE~~b~ This is permanent and has a lasting impact.
+83E8A573 Jotaro is now ~b~psycho ~BLIP_EMOJI_TEMPERAMENT_01~~b~ That thing at his back is grinning. Refrain from further acts of extreme violence to recover.
+510CD70D The street empties a little when he turns into it. Aggressive behavior has given Jotaro a ~b~hardened ~BLIP_EMOJI_TEMPERAMENT_03~~b~ criminal profile.
+71C31A94 "I reject my humanity!" DIO has become ~b~irredeemable ~BLIP_EMOJI_TEMPERAMENT_IRREDEEMABLE~~b~ This is permanent and has a lasting impact.
+52B87568 DIO is now ~b~psycho ~BLIP_EMOJI_TEMPERAMENT_01~~b~ He feels wonderful, and that's the problem. Refrain from further acts of extreme violence to recover.
+0AFDC8D6 The mask has begun to fit. Aggressive behavior has given DIO a ~b~hardened ~BLIP_EMOJI_TEMPERAMENT_03~~b~ criminal profile.
+642C2768 ~b~Final warning:~b~ One more step and there is no ground! Jotaro ~BLIP_EMOJI_TEMPERAMENT_CRACK_02~ is close to becoming irredeemable ~BLIP_EMOJI_TEMPERAMENT_IRREDEEMABLE~ Avoid extreme violence to prevent a lasting impact.
+B9BA4664 ~b~Final warning:~b~ He is looking over the edge, and smiling! DIO ~BLIP_EMOJI_TEMPERAMENT_CRACK_02~ is close to becoming irredeemable ~BLIP_EMOJI_TEMPERAMENT_IRREDEEMABLE~ Avoid extreme violence to prevent a lasting impact.
+B97F0C8D ~b~Warning:~b~ A crack thinner than a hair has appeared. Jotaro ~BLIP_EMOJI_TEMPERAMENT_CRACK_01~ is nearing irredeemable ~BLIP_EMOJI_TEMPERAMENT_IRREDEEMABLE~ Avoid extreme violence to prevent a lasting impact.
+AEB09881 ~b~Warning:~b~ A crack thinner than a hair has appeared. DIO ~BLIP_EMOJI_TEMPERAMENT_CRACK_01~ is nearing irredeemable ~BLIP_EMOJI_TEMPERAMENT_IRREDEEMABLE~ Avoid extreme violence to prevent a lasting impact.
+6C07DA76 A criminal who stays excessively violent for long enough becomes ~b~permanently~b~ irredeemable. No blood washes that out.~n~~n~~b~Tip:~b~ Being irredeemable will have a lasting impact on Jotaro and DIO.
+6BC99825 The answer lies further down the road. Continue Jotaro and DIO's story to learn more.
+29D7BF23 100% Completion waits beyond the ending. Finish Jotaro and DIO's story to unlock it, and carry with you everyone who didn't make it that far.
+92A2637A Under the radar, over black water, Jotaro escorts a smuggler plane into Leonida for Brian. Then Donnie opens his mouth. One unscheduled stop, one local biker gang, one bag of stolen product for sale! It goes to hell in minutes, and Jotaro drags them both back out of it alive.
+331698A7 The wounds have closed. Jotaro and DIO sit down to breakfast waffles like ordinary people, and talk over what they have left. The answer is nothing. So when they stand up from that table, they rob the restaurant! Thus begins a string of stick ups across rural Leonida.
+C9BBC9BC To enter the enemy's house, one must first become someone else. Andrea wants to build a fake identity for DIO as part of the heist. Meet her at the planning room.
+554FE51C After the run-in with the Kingfishers, Arnold, Brian's broker of many years, goes silent. A man who stops answering has already given his answer. Jotaro and Cal track him down, and a confrontation ensues.
+4CEF9088 Behind the door of room 10 may be someone who can help find painkillers for Jotaro. Or something else entirely. Knock, and ask the occupant.
+A42950D3 Boobie is collecting payments, and he has decided that Jotaro drives. Between stops he makes an introduction: Yasmani, a Little Cuba businessman who buys stolen goods and never asks whose they were.
+7D2462D2 A carcass too large for one man's arms! Bret will come for it himself. Switch to Jotaro, approach the animal ~BLIP_AMBIENT_PHOTO~ and take a photo so he knows what he's dealing with.
+95FFDD0E Bret and Jotaro wore the same uniform once. These days Bret runs a meat processing business, and he'll buy animal carcasses without asking how they died.
+89F450BE While DIO does community service, the money still has to come from somewhere. Bring it in by any means necessary. Methods? Means? Irrelevant.
+CC730B88 The payment owed to Brian is in the trunk of an Imponte Phoenix. The Phoenix is in the police impound in Hamlet. So Jotaro walks into the police impound in Hamlet. He and Cal free the car, change its color at Pay 'n' Spray, and leave it at Brian's storage as though it had always been there.
+C8895C73 Cal left something for Jotaro with Joey, and wouldn't say what. Go to the garage in Key Lento and find out why he was smiling.
+0B51A8C5 Donnie's death has left Cal hollow. So Jotaro and DIO take him out on the water, with three rods and one empty place in the boat. There are goodbyes that can only be said facing the sea.
+600F6F33 Cal is sitting with Jotaro. That buys you a little time, no more. Go to the house and grab what you can.
+0A538A12 A porn director owes Cisco money, and Cisco asks DIO to help confront him. DIO doesn't care about the debt. He is looking at Cisco, and seeing a man who will soon be grateful.
+7462A85A He listed them from memory, down to the buttons. Collect DIO's clothes from Andy at the Manatee's Rest.
+2B6F5C81 A hat, a jacket, a book about starfish. Collect some of Jotaro's belongings before the two of you skip town.
+446F313D Dook has found the scent! It leads to a synthetics lab, the place where Kitty Litter is made. Tyrone wants it gone, and he wants Jotaro to be the one who does it.
+982F513D Jotaro is in pain, and Dunk knows a guy. In this town that's the closest thing to a doctor. See if he can help with painkillers.
+AE051D53 Dunk is working on a line for Jotaro's painkillers, and he'll call when it's there. Until that phone rings, every minute is an hour long.
+7758DA75 Your clothes have been seen, described and written down in a police report. Find something new for you and Jotaro.
+994BE54F Someone put a torch to that house, and they'll want to finish what they started. Get Jotaro to safety before they track him down!
+55E25205 What Jotaro has been taking no longer reaches the pain. Dunk says he can get something stronger. Go to his trailer and hear how.
+F5640734 In the shed at Jotaro's house sits a stash of cocaine, waiting patiently for hard times. The hard times are here. Grab it and sell it.
+2EF930C5 They won their place at Thrillbilly Mud Club with skill alone, and dirt biker Billy was watching. He invites Jotaro and DIO to ride with his gang against an armored car in Kelly County. The money is theirs! But when the dust settles and the riders are counted, one of Billy's bikers is missing.
+077905FB Head back to the motel and check on Jotaro. He'll say he's fine. Look at his hands instead.
+69647CD3 Vicki says there are painkillers to be found, enough to ease Jotaro's recovery. Two people looking are better than one. Help her track them down.
+FF433F8F Trust can't be stolen, so DIO sweats for it. Behind a closed door at Ajax Gym, in the private space of Kordell's crew, he lifts what they lift and drops nothing. One by one, they stop watching him and start talking.
+EFEB4908 A person exists because a database says so. Infiltrate the TSS offices, plant DIO's fingerprints, and let him be born a second time.
+3B1836B0 Tomorrow DIO arrives. Tonight, Jotaro and Cal move the couch, then move it back. It was a good, stupid evening, the kind you only recognize once it's far behind you.
+291FD7B7 Clothes are armor! Jotaro and Dre'Quan dress to impress and go before Royce Jones, proprietor of VYB nightclub, gatekeeper of the entire Vice City hip-hop scene. But the gatekeeper is on a chain himself. VYB can't open until his old friend, rap superstar Dante Fresh, stops blackmailing him.
+3A78467D The mansion of Dante Fresh! Somewhere inside is the blackmail that holds Royce Jones by the throat. Jotaro and Dre'Quan go in like shadows and come out with it. Afterward Royce's assistant, Briana, gives them the news: the Dimez will headline VYB's reopening launch party soon.
+5C970848 Jotaro and DIO sit down side by side to open a joint bank account. The machine weighs their credit, and the verdict is merciless. They leave with the BuckMe app instead.
+5ED4309E Halifax has gone silent, and the statue is with him. Coincidence? No one believes in those anymore. Jotaro and DIO set out to track him down.
+77AD05D7 Every explosion begins as a quiet afternoon. Jotaro and DIO ride into the city with Karim and plant the charges for the Sinfrontera heist, one by one, among people who suspect nothing.
+F9FE036D They walked in together and went to opposite ends of the showroom without a word. Courtesy of Valentina, Jotaro and DIO choose new high-end rides from Status Auto Imports.
+D13A253E The statue is unwrapped, and nobody in the room speaks. Jotaro and DIO meet with Halifax to hand it over for authentication.
+21669BBA Everything has led to this penthouse. Jotaro and DIO storm Giorgio's in a final assault for the hard drive, and for the lives that are waiting on the other side of it. There is no road back down. They stopped needing one a long time ago.
+4EE14EF7 Until this is over they are strangers! DIO is undercover, and he and Jotaro won't be able to meet up or do activities together.
+04CFCD94 The trail ends in Grayson Motel. Behind those thin walls is the main Kitty Litter lab, and in the middle of it the manufacturer, Rocky Chavez, who believed no one would ever come. Jotaro and Tyrone wreck the place and take him out. Judgment took a while to arrive. It arrived on foot.
+357B52DB Jotaro needs work, and Boobie's contact Tyrone has some. He wants to get into Kitty Litter, a new synthetic narcotic that's sweeping Vice City. Even through the plastic, Jotaro can smell that something is wrong with it.
+3AC582D5 Behind that door DIO is undercover. If Jotaro sets one foot in the gym, a single glance could ruin everything. He can't enter.
+2C6EC740 Jotaro can't wait either. He bought Tommy a crib! He carried it home on his shoulder, and wouldn't let anyone help.
+EBCC3FF7 A gift shop with no customers and spotless windows. Jotaro has seen enough: it's a front for an acid lab. He came to collect rent for Brian and they have no money, so he takes the product, and leaves them the postcards.
+966F93D2 Some arguments can't be reached by hand. Jotaro heads to his local Ammu-Nation for a longarm gun.
+63F07DEE Donnie has managed to mislay an entire drug package in a swamp. Jotaro didn't ask how. He's just going in there to recover it.
+2CE218C2 On the surface, a bachelor party. Beneath it, a treasure hunt! Jotaro leads the dive to a shipwreck as cover for Kenton, and the sea turns on them. He comes up with treasure in his hand, and agrees to work with Kenton.
+ADBFCF38 Jotaro is on his feet again. He stood up as if it were nothing, and that's how you know what it cost him. Head out together and get some fresh air.
+3EB39C5F "That factory. Criminals." Such was Jotaro's full report on this remote place. It has never been known to be wrong.
+CCD6F760 "~b~Kolt & Associates~b~. They deal drugs from this abandoned hotel," Jotaro mentioned, already looking at the front door.
+0C4A9169 The surgery is behind Jotaro. The nights aren't. Someone at this motel must have painkillers, so ask around.
+F0ED46A4 Jotaro stopped walking. Something here is out of place, and he noticed it before he knew what it was.
+75015F5F "Drunk. In a swamp. With the package." Jotaro said each part separately, to be sure he'd understood. Now he's in the Grassrivers, searching for what Donnie dropped.
+573F126A An abandoned hotel in Port Gellhorn, with fresh tire tracks out front. Jotaro noticed. It could be criminals.
+E6E3E7EE The enemy has walls, guards and cameras. It also has a computer that believes whatever it's told! Jotaro sneaks into the Transport Security Services building and slips DIO's data into their system. When DIO arrives for Kordell's heist as the wine authenticator, security will open the door for him.
+EB3E636E Jotaro shows DIO the coast from Brian's seaplane, on what was meant to be an easy smuggling run. Brian's new suppliers see it differently. They make the drops under fire, and only then does DIO look at his phone. Missed calls. His P.O.! Never has a flight home been longer, and they make it with moments to spare.
+34CDEC35 The Ganado has carried Jotaro through everything without complaint, and it can't do so any longer. Take it to Joey at Coastal Auto Care for some much-needed repairs.
+9221735F Jotaro had a lot to say to Charles. Then he found him, strung out on Kitty Litter, and there was no one home to say it to. He stood there for a while. This is what that stuff leaves behind.
+5FC37A7A Baggage handler, Vice City International Airport. Supervisor: Omar. That's what it says on Jotaro's badge. He lifts suitcases with the face of a man who has done it for ten years, and behind him, one after another, Karim's bugs go up on the airport's security system.
+A4911B36 The Vault nightclub, and Jotaro is on the door. FAP come for Andrés de León, and they don't get him. But the attack was only half of it! When the two men reach Andrés' home, breathless and alive, his son is gone. They have taken Rafa.
+253E82E0 Jotaro's employer in Key Lento. The marina is in the daylight, the stolen goods are on the side, and he has never confused the two.
+C7CCF86E Bret Vogel! Jotaro's old army buddy, and owner of Killtelligence Provisions near Mount Kalaga. He buys certain animal carcasses for use in his food products, and has never once been asked which.
+085D431A Bret Vogel only calls when it matters. Jotaro's old friend wants a hand with his hunting business near Mount Kalaga.
+108FF1EA The surgery was a success. However! There are people in that hospital looking for Jotaro, and they haven't brought flowers.
+86C11FCE Know your enemy! Jotaro, Raul and DIO gather in the planning room around a single question: how does one infiltrate a gang of bodybuilders? On the board are four names and roughly one ton of muscle.
+F8A8AE29 A table for four at the Rusty Anchor! Kat and Mattia want to hang out with you and DIO. Meet them there.
+45188D2B Every day, knock on that motel door. See if Jotaro needs anything, and keep doing it until he's back on his feet. He'll never ask, so you have to.
+2E049488 He has put a plane down in fog, in floods and once on a road. A Key Lento pilot who flies for Brian alongside Jotaro, and handles stolen goods between landings.
+AE999917 Jotaro's cover is blown! Kordell's crew still means to hit VCIA, and only DIO remains among them. Wait for Raul to get in touch with him.
+9AE69219 "My clothes," DIO said. "Andy has them, at the Manatee's Rest bar. She is a friend. Collect them." It took you until the car to notice you'd already agreed.
+6FC01936 DIO has finished work, and DIO does not walk. Give him a ride home.
+BE3353BF The ambulance carried DIO out of the hospital, and now it has to disappear. But when he comes for it, a gang is already stealing it! They've stolen from DIO, and not one of them knows it yet.
+BD7D4595 Cisco was easy. Nate was easier. But Raina looks at DIO and is not moved! So Andrea lays the trap from the other side. Jotaro will hire her as a dominatrix, his face like stone, and DIO will photograph everything. One picture is all it takes to shake her position in Kordell's crew.
+B6EF7835 DIO has a surprise waiting at home. He is very pleased with it, which could mean anything. Go and find out what it is.
+29333FA6 That morning DIO had nothing. By nightfall he had wheels, supplies and a way to earn money, and the town still thought he was a newcomer.
+03FFF36E By order of the court, DIO has to work community service. He wears the vest like a cape. He could use a ride.
+A39A4EC9 Every roof has a price. DIO goes down to the front desk of the Starlet Motel to find out how much he owes for the room.
+D1E51597 A song called 'Cooties' needs a music video, and a music video needs a victim. DIO helps Dre'Quan and the Dimez find both! DWNPLY's car is beaten into scrap in time with the beat, with DWNPLY there to watch. Humiliation, in high definition.
+85D38510 DIO is busy, and he doesn't explain himself. Head to the Jack of Hearts ~1b~ to meet Dre'Quan and Boobie.
+66C0E88B The gates of Hamlet Correctional are about to open! DIO is getting released, and he needs a ride.
+414B35B2 Andrés needs help, and it can't be Jotaro who gives it. Switch to DIO to start this task together.
+81961F83 The phone on the table hasn't rung. DIO has been looking at it for an hour, and it's the phone that's sweating. He's waiting for Dunk's call about painkillers.
+68031568 "You bring me untracked cars, and I'll fence them." Local mechanic Moses Watkins lays a slim jim in DIO's open palm. An hour ago the two of them hadn't met. Was it chance, or was it gravity?
+C7B8B796 Across the desk sits a prison counselor with DIO's file. The arrest, the sentence, the possibility of early release. DIO folds his hands and speaks softly. He knows precisely which words this person wants to hear.
+5C8B1224 DIO spoke of Avery Pawn in Port Gellhorn, a potential target to hit.~n~~n~"Cash and jewelry in the front, valuables in the back office. Everything has a place that suits it. Theirs is with me."
+C0BB74C5 "Rats, in a factory," DIO mentioned, almost fondly. Criminals are operating in this remote place.
+1D811F39 Where the pins once fell, pill dealers now do business. DIO mentioned this old bowling alley, and he mentioned it with a smile.
+488DEC29 "Vermin will move into any palace." DIO mentioned that ~b~Kolt & Associates~b~ deal drugs from this abandoned hotel.
+13447EF2 DIO spoke of the abandoned bowling alley in Port Gellhorn, a potential target to hit.~n~~n~"Kolt & Associates gathered cash and narcotics under one roof. They've done half of my work for me."
+69217754 To be paid for community service, one needs a bank account. DIO has none, for he has never recognized the bank. Today he makes an exception. Meet him at the Fleeca nearby.
+DBC99C5D The air is different here. DIO noticed it at once, the way a predator notices silence. Something unusual is going on.
+1CA00095 Before the arrest, there was a morning. DIO still remembers the light in the room, and Tomás, and how ordinary it all was. He goes back over those last hours, one by one, looking for the moment where it could have gone differently.
+B474C693 Jotaro is lying in Vice City Hospital, and DIO has come running. So have dirty cops. So have men in masks! The corridors become a battlefield, and the two of them carve a way out through the middle of it. Then west, and west again, until Kelly County closes over them.
+3EA5A7E3 An abandoned hotel in Port Gellhorn, and lights where there should be none. Criminals, perhaps. DIO, who knows about living in the dark, noticed at once.
+65ACB9CD The rent at the Starlet Motel comes due for mortals and otherwise. DIO speaks to the manager.
+7754CC06 "Avery Pawn, in Port Gellhorn. It should have a lot of valuables to steal. Come with me." DIO has made this offer to many people, and very few have turned it down.
+47A4EF91 DIO moves in soon, and the house isn't worthy of him. He would appreciate some repairs. There's paint downstairs in the shed.
+26509418 Aunt Lorena's husband has lost his job, and the family is going under. DIO could look away. Blood is a strange thing. Help her out by sending some money via BuckMe.
+A68ED6A6 It wasn't enough. DIO's aunt Lorena is still struggling, and she was ashamed to say so. Help her out by sending more money via BuckMe.
+9EE5DC40 People meet for a reason, even in a cell. DIO's friend from prison is being released today and needs a ride.
+BEB24578 Tomorrow, DIO walks out of prison! One day remains. Prepare for his release and it could help your relationship. He'll notice what you did, and he'll certainly notice what you didn't.
+B6760C8F Even DIO has a mother. Her name is Mia, and now that you're in town she really wants to catch up over a coffee. Meet her at Los Bollos in Peacock Bay.
+AA00A823 Jotaro is healing, and healing is expensive. Until he's well, the two of you live in Gellhorn, and it falls to you to make the money.
+1CBEE19F Even DIO grows tired of scheming! Tonight he wants to go out, and Mattia and Kat know how to have a good time.
+33A7EB65 Mattia has a job that could lead to high paying work. He expected to find some errand boy waiting. Too bad! It was DIO who came to meet him! Make your move.
+126AF2A1 He's leaning on something with his hat pulled down. Meet Jotaro at the pick-up location.
+FF9DCD73 You left first, and still he'll be there before you. Meet DIO at the pick-up location.
+8B2899F3 Moses described the Canis Crawler for ten minutes. DIO had decided at the first word. He'll steal it, and Moses will pay.
+1F7FB903 Randy places a small device on the table. A key cloner! With this, no high-end car in the city is truly locked. He shows Jotaro and DIO the list of the ones he wants most, and gives them their first target, asleep at an apartment building in Ocean Beach.
+9A65D04C Randy has a list. Every line on it is a high-end car, and every car is bound for export. There is only one obstacle: they still have owners. That's where Jotaro and DIO come in.
+F61BB49F The last two! Two high-end cars, and then Randy's list is finished. A rival car theft ring picks that moment to give chase. Engines scream all the way to the Millport docks, with Jotaro, Randy and DIO out in front, and by the time they get there the road behind them is empty.
+277E0349 Everything you own fits in the car. Return to DIO at your apartment ~1b~ when you're ready to move out and meet with Valentina.
+639C6415 A house becomes a home through a hundred small labors. Run a few errands and complete any remaining fixes, so that DIO will walk in and feel he was expected.
+6D64D120 There's nothing left for Jotaro and DIO in Port Gellhorn. They had already begun to pack, and Vice City was already on their lips. That is when the masked men from the hospital reach the Starlet Motel! They want the two of them, and they want the bag. They'll have neither. By nightfall, the city lights.
+2AD38F85 Synthol! Muscle from a needle, strength without a single day of pain! Nate wants to sell it on Ocean Beach, and DIO, who smells an opening, backs him up. He despises everything in that syringe. But Nate says he'll put in a good word with Kordell, and that was the thing being bought all along.
+25C45E20 The Ganado looks like it lost a fight, and it did, several times. Get it fixed up and painted at Joey's mod shop before DIO's release.
+45824FEE The women's prison where DIO served time. The records confirm it, the guards confirm it, and nobody has ever been able to explain it.
+30A36C9B Jotaro's rainy day fund. You can't take it out right now. He looked at the sky and said no.
+9A5A36BE Kitty Litter is killing people across VC, and it's killing Tyrone's business. He doesn't pretend that only one of those bothers him. The operation has to be shut down, to the roots! He asks Jotaro and DIO to find a series of labs across Vice City and destroy every one.
+7320588E Vicki did the arithmetic. A string of local stick ups, two strangers at the motel, one plus one. But she isn't calling the police, she has a proposal: Delights Cabaret, on ladies' night, with her help! Male stripper Mario and his entourage nearly ruin it. The take is big all the same.
+5FD60F1E Halifax smiled, shook hands, and double-crossed them. He thought he understood who he was dealing with. Jotaro and DIO are coming to take back the statue.
+F89BDCFD Life doesn't wait for a good moment! Kat goes into labor, in Giorgio's penthouse of all the places on this earth. Mattia turns to the only two people he can ask. Jotaro and DIO, whose hands have done a great many things, have never done this.
+CC559D00 The smuggling run is a disaster, and the Kingfishers have Donnie. Jotaro goes into Pelican Valley alone and doesn't leave without him. Then, back in the Keys, the phone rings. That voice! DIO will be released early.
+B7C2E43E Jotaro came for the rent. But the tenant, Mandy, has things in her house that are broken, and he's standing right there, and it would bother him all day. He fixes them. Brian never hears about it.
+21454A03 Donnie is dead, and Brian wants him to have merely left. A few drawers emptied, a few shirts gone. He asks Jotaro to visit the trailer and make it look like Donnie skipped town.
+F4D7169C An ambulance carries Jotaro off to hospital, and DIO goes home for his stash. The house is not empty. Masked men are tearing it apart for the bag from the locker! He gets out with his life, and turns around at the end of the road. Flames. Everything they had is lighting up the sky.
+3565EDEA Jotaro can't stand, so DIO sees to things himself. There's a gas station near the motel. Pick up some supplies.
+4DA635F4 Bars stood between you and DIO, and now they don't. So much has happened. It's time to catch up.
+0DACDEAD DIO has secured a new ride, and before anything else he turns it toward the motel. Check in on Jotaro as he recovers.
+166A0437 For the first time in a long while, no sirens. Jotaro and DIO visit Abe Gonzalez, their lawyer, about a deal that might end their legal problems. Abe closes the door before he begins to speak.
+D53700F5 DIO at the wheel, Jotaro in the shadows! While you work as a getaway driver for Kordell's crew, he searches their place. Every minute at that wheel is a minute of his life.
+F64CB037 Raul won't be convinced by words. Rob the Guardia Brothers side by side with Jotaro, and show him what the two of you are when you face the same direction.
+4F199A7A Raul won't be convinced by words. Rob the Guardia Brothers side by side with DIO, and show him what the two of you are when you face the same direction.
+0C28E85E "Big prize money," said Wyman, a local mechanic, and with those words the wheel began to turn. At Thrillbilly Mud Club, Jotaro and DIO meet a racer named Billy who may have extra work for them. But he doesn't talk to amateurs. First the race, then the talking!
+FF9CDB30 The last night alone! Sleep at your house ~BLIP_STYLE_SAFEHOUSE~ to restore energy, and when you wake, DIO will be released.
+354919F7 A new ride, and a way to make some money. That's enough of a miracle for one day. Check on Jotaro back at the motel and get some rest.
+96EE0985 The hour is close. You'll need to pick up DIO ~1b~ at the prison soon.
+A7657E20 The house is ready. The car is ready. You've done all you can to prepare for DIO's release. You can sleep in your bed to pass the time until he calls.

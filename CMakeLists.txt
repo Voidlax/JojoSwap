@@ -1,0 +1,43 @@
+cmake_minimum_required(VERSION 3.21)
+project(JojoSwap C CXX RC)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+set(VICEHOOK_SDK "${CMAKE_SOURCE_DIR}/SDK" CACHE PATH "ViceHook SDK folder")
+
+add_compile_definitions(NOMINMAX WIN32_LEAN_AND_MEAN _CRT_SECURE_NO_WARNINGS)
+enable_testing()
+
+# a module on its own, with the game faked inside the test
+function(module_test name)
+  add_executable(${name}_test tools/test_${name}.cpp ${ARGN})
+  target_include_directories(${name}_test PRIVATE "${VICEHOOK_SDK}/inc" src)
+  target_compile_definitions(${name}_test PRIVATE VICEHOOK_BUILDING)
+  target_compile_options(${name}_test PRIVATE /W4 /WX /utf-8)
+  add_test(NAME ${name} COMMAND ${name}_test WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}")
+endfunction()
+
+module_test(dress src/dress.cpp src/kits.cpp)
+target_compile_definitions(dress_test PRIVATE JOJO_DEV)
+module_test(body src/body.cpp)
+module_test(voice src/voice.cpp)
+module_test(settings src/settings.cpp)
+module_test(subs src/subs.cpp)
+module_test(names src/names.cpp)
+module_test(outfits src/outfits.cpp)
+
+file(GLOB PLUGIN src/*.cpp)
+foreach(kind JojoSwap JojoSwapDev)
+  add_library(${kind} SHARED ${PLUGIN})
+  set_target_properties(${kind} PROPERTIES SUFFIX ".asi")
+  target_include_directories(${kind} PRIVATE "${VICEHOOK_SDK}/inc")
+  target_link_libraries(${kind} PRIVATE "${VICEHOOK_SDK}/lib/ViceHook.lib" xaudio2 ole32)
+  target_compile_options(${kind} PRIVATE /W4 /WX /utf-8)
+endforeach()
+target_compile_definitions(JojoSwapDev PRIVATE JOJO_DEV)
+
+# the whole of it in ViceHook's simulator (SDK/sim/README.md)
+add_subdirectory("${VICEHOOK_SDK}/sim" vhsim-build)
+add_custom_command(TARGET JojoSwap POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy $<TARGET_FILE:JojoSwap> "${CMAKE_BINARY_DIR}/sim/JojoSwap.asi")
+add_test(NAME sim_loads COMMAND vhsim "${CMAKE_BINARY_DIR}/sim/JojoSwap.asi" --quiet --ticks 60 --expect "JojoSwap: loaded. Kits" --expect "sound on")
