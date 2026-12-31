@@ -16,12 +16,12 @@ This is a beta. I've only played it in chapter 1, I don't know what happens afte
 
 ## Requirements
 
-- GTA VI 1.0.2.1 on Vodka Continued (I use 1.1.4)
-- [VISE](https://github.com/0x000NULL/vicehook/releases) 1.1.0 with `vise-vfs.asi` and `vise-textures.asi`
+- GTA VI 1.0.2.1 on Vodka Continued (I use 1.1.5) or Darner
+- [VISE](https://github.com/0x000NULL/vicehook/releases) 1.1.0 with `vise-vfs.asi` and `vise-textures.asi`, on Darner 1.2.5 or newer
 
 ## Install
 
-Copy `plugins` and `mods` from the zip to your Vodka folder.
+Copy `plugins` and `mods` from the zip to your Vodka or Darner folder.
 
 Jotaro is in Jason's wardrobe, under jackets. Lucia is DIO as soon as you load the game. To change her outfit or turn her off edit `plugins\JojoSwap.ini`, it's created the first time you start the game. The volume, subtitles and names are in there too, and `cast = off` brings the normal side characters back.
 

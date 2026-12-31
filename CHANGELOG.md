@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.5 (31 December 2026)
+
+- works on Darner too, you need VISE 1.2.5 there
+- jotaro and dio on the character wheel
+- one more photo of the kid
+
 ## 0.9.4 (31 December 2026)
 
 - almost everyone in the story is a JoJo character now, some of them are Stands
