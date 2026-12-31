@@ -317,8 +317,8 @@ Kind Mouth::step(const Now& now, float left, double t, bool lines, float every, 
         m_stop = -99, m_plan = kKinds, m_swings = 0, m_rush = false, m_time = true;
         return say(Time, t);
     }
-    // a short one still gets both, one after the other
-    if (lines && t - m_moves < 6 && (left <= 0 || !m_time) && !now.own) return m_moves = -99, m_time = true, say(Resume, t);
+    // a short one still gets both, one after the other. A speech doesn't get to finish
+    if (lines && t - m_moves < 6 && (left <= 0 || left > 2.5f || !m_time) && !now.own) return *stop = m_time && left > 0, m_moves = -99, m_time = true, say(Resume, t);
     if (m_time) {
         if (now.own) *stop = left > 0, m_line = m_time = false;
         return kKinds;
@@ -375,6 +375,7 @@ bool read(const std::string& row, Line* line) {
             if (w.find(":pal") != w.npos) line->pal |= bit;
             if (w.find(":night") != w.npos) line->night |= bit;
             if (w.find(":dawn") != w.npos) line->dawn |= bit;
+            if (w.find(":foe") != w.npos) line->foe |= bit;
         }
     }
     return line->when != 0 && line->text.size() < 512;
@@ -386,17 +387,24 @@ Line* choose(std::vector<Line>& all, Kind k, const Now& now, double t, uint32_t 
     const Kind other = k == Gang || k == Shot ? Start : k == Last ? Down : k == Easy || k == Hard ? Win : (k == Drive || k == Wait) && now.pal ? Calm : k == Busted ? Back : kKinds;
     double yare = -1e9;
     for (const Line& l : all) if (l.yare) yare = std::max(yare, l.at);
-    // THE WORLD three times out of four
-    const auto world = [](const Line& l) { return l.text.find("World") != std::string::npos; };
-    const bool loud = k == Time && dice % 4 && std::any_of(all.begin(), all.end(), [&](const Line& l) { return (l.when & bit(Time)) && world(l); });
-    if (k == Time) dice /= 4;
+    const bool stops = k == Time || k == Resume, foes = now.hot || now.melee || now.foes > 0;
+    const auto fits = [&](const Line& l, uint64_t want) {
+        return (l.when & want) && !((l.pal & want) && !now.pal) && !((l.night & want) && !now.night) && !((l.dawn & want) && !now.dawn) && !((l.foe & want) && !foes) && !(l.yare && k != Rush && t - yare < kYare);
+    };
+    // THE WORLD three times out of four, but never the same words twice in a row
+    const auto known = [&](const Line& l) { return l.text.find(k == Time ? "World" : "time moves") != std::string::npos; };
+    const Line* last = nullptr;
+    if (stops) for (const Line& l : all) if ((l.when & bit(k)) && l.said && (!last || l.at > last->at)) last = &l;
+    const bool again = !std::any_of(all.begin(), all.end(), [&](const Line& l) { return fits(l, bit(k)) && !(last && l.key == last->key); });
+    const auto fresh = [&](const Line& l) { return again || !last || l.key != last->key; };
+    const bool loud = stops && dice % 4 && std::any_of(all.begin(), all.end(), [&](const Line& l) { return fits(l, bit(k)) && fresh(l) && known(l); });
+    if (stops) dice /= 4;
     for (const uint64_t want : {bit(k), bit(other)}) {
         std::vector<std::vector<Line*>> fit;  // the same words are one line, however many times they were recorded
         for (Line& l : all) {
-            if (!(l.when & want) || ((l.pal & want) && !now.pal) || ((l.night & want) && !now.night) || ((l.dawn & want) && !now.dawn)) continue;
-            if (k != Time && k != Resume && k != Rush && t - l.at < kAgain * std::clamp(l.said, 1, 4)) continue;
-            if (loud && !world(l)) continue;
-            if (l.yare && k != Rush && t - yare < kYare) continue;
+            if (!fits(l, want)) continue;
+            if (!stops && k != Rush && t - l.at < kAgain * std::clamp(l.said, 1, 4)) continue;
+            if (stops && (!fresh(l) || (loud && !known(l)))) continue;
             if (k == Strike && (l.when & bit(Rush))) continue;  // not for a single kick
             const auto same = std::find_if(fit.begin(), fit.end(), [&](const auto& f) { return f[0]->key == l.key; });
             if (same != fit.end()) { same->push_back(&l); continue; }

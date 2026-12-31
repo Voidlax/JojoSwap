@@ -87,7 +87,7 @@ private:
     int m_rounds = 0;
 };
 
-struct Line { std::wstring file; std::string text, key; uint64_t when = 0, pal = 0, night = 0, dawn = 0; double at = -1e9; int said = 0; bool yare = false; };
+struct Line { std::wstring file; std::string text, key; uint64_t when = 0, pal = 0, night = 0, dawn = 0, foe = 0; double at = -1e9; int said = 0; bool yare = false; };
 bool read(const std::string& row, Line* line);  // of lines.txt
 std::string name(const std::string& who);  // for the subtitles
 // one that fits, the least said ones first. nullptr: better nothing
