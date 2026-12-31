@@ -34,7 +34,7 @@ constexpr Rule kRules[] = {
     /* crash */ {180, .8, .4, 1.2, 3, 1}, /* fall */ {240, .8, .5, 1.5, 4, 1}, /* pushed */ {240, .7, .5, .8, 7, 1}, /* boom */ {120, 1, .25, .4, 3, 1},
     /* drive */ {900, 1, .6, 0, 30, 0}, /* wait */ {900, 1, .5, 0, 30, 0}, /* phone */ {900, .5, .4, 3.5, 6, 1}, /* clothes */ {90, .8, .4, 1.5, 6, 1},
     /* drunk */ {900, 1, 0, 1, 9, 1}, /* hello */ {600, 1, .9, 1.2, 9, 1}, /* calm */ {0, 1, .6, 0, 20, 0}, /* praise */ {60, .6, .35, .9, 4, 1}, /* palhurt */ {120, 1, .6, .7, 4, 2},
-    /* time */ {45, 1, 1, 0, 3, 2}, /* resume */ {0, .5, .5, .1, 2, 2}, /* rush */ {},
+    /* time */ {45, 1, 1, 0, 3, 2}, /* resume */ {0, 1, 1, .1, 2, 2}, /* rush */ {},
 };
 static_assert(sizeof kRules / sizeof *kRules == kKinds);
 constexpr double kAgain = 1800;  // before the same words come back, longer each time
@@ -257,9 +257,9 @@ void Mouth::see(const Now& now, bool hot, float every, double t) {
     if (t - m_marked > 3) m_mark = now.share, m_marked = t;
     if (now.share < 0.35f && was.share >= 0.35f && hot) happens(Edge, t);
 
-    if (now.slow && !was.slow && t - m_last[Time] > 8) m_stop = t;
+    if (now.slow && !was.slow) m_stop = t, m_moves = -99, m_stopped = true;
     if (!now.slow && was.slow) {
-        if (m_stopped && t - m_last[Time] > 2 && roll(0, 1) < 0.5) m_moves = t;
+        if (m_stopped) m_moves = t;
         m_stop = -99, m_stopped = false;
     }
 }
@@ -314,10 +314,11 @@ Kind Mouth::step(const Now& now, float left, double t, bool lines, float every, 
 
     // stopping time goes over everything but himself
     if (lines && now.slow && t - m_stop < 3 && !now.own) {
-        m_stop = -99, m_plan = kKinds, m_swings = 0, m_rush = false, m_time = m_stopped = true;
+        m_stop = -99, m_plan = kKinds, m_swings = 0, m_rush = false, m_time = true;
         return say(Time, t);
     }
-    if (lines && t - m_moves < 2.5 && left <= 0 && !now.own && !now.talk) return m_moves = -99, m_time = true, say(Resume, t);
+    // a short one still gets both, one after the other
+    if (lines && t - m_moves < 6 && (left <= 0 || !m_time) && !now.own) return m_moves = -99, m_time = true, say(Resume, t);
     if (m_time) {
         if (now.own) *stop = left > 0, m_line = m_time = false;
         return kKinds;
