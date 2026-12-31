@@ -9,7 +9,7 @@ using fake::check;
 template <class T> static void put(void* p, size_t off, T v) { memcpy(static_cast<uint8_t*>(p) + off, &v, sizeof v); }
 template <class T> static T get(const void* p, size_t off) { T v; memcpy(&v, static_cast<const uint8_t*>(p) + off, sizeof v); return v; }
 
-static uint8_t g_all[0x40], g_records[256 * 0x58], g_groups[16 * 0xD0];
+static uint8_t g_all[0x40], g_records[512 * 0x58], g_groups[64 * 0xD0];
 static std::vector<std::unique_ptr<uint8_t[]>> g_heap;
 static std::map<uint32_t, int> g_inserted;
 static int g_locked, g_count;
@@ -37,8 +37,8 @@ static void insert(uint8_t, const void* from) {
     g_inserted[kit]++;
     if (uint8_t* old = record(kit)) { memcpy(old, r, 0x58); return; }
     memcpy(g_records + g_count * 0x58, r, 0x58);
-    for (int i = 0; i < 16; i++) {
-        uint8_t* g = g_groups + ((kit >> 7) + i & 15) * 0xD0;
+    for (int i = 0; i < 64; i++) {
+        uint8_t* g = g_groups + ((kit >> 7) + i & 63) * 0xD0;
         uint8_t* free = std::find(g, g + 16, uint8_t(0xFF));
         if (free == g + 16) continue;
         *free = kit & 0x7F;
@@ -98,7 +98,7 @@ int main() {
     fake::function(0x7A0E80, {0x56, 0x57, 0x48, 0x83, 0xEC, 0x78, 0x4C, 0x89, 0xC8}, {0x48, 0x81, 0xC4, 0x88, 0, 0, 0}, reinterpret_cast<void*>(&load));
 
     memset(g_groups, 0xFF, sizeof g_groups);
-    put(g_all, 0x10, &g_records[0]), put(g_all, 0x18, 16u), put(g_all, 0x20, &g_groups[0]);
+    put(g_all, 0x10, &g_records[0]), put(g_all, 0x18, 64u), put(g_all, 0x20, &g_groups[0]);
     put(fake::game, 0x0AB566C0, &g_all[0]);
 
     fake::version++;

@@ -33,7 +33,8 @@ constexpr uint32_t kBald[] = {0x6E40CCF6, 0x612D31EA, 0xB7D41D28, 0x337B1E77};  
 
 constexpr uint32_t kRoot = 0x8F6CE9D7, kChild = 0xFB1EBACE;             // a biker's vest
 constexpr uint32_t like(Who who) {  // a jacket of his, one of hers: what ours goes with
-    for (const Who w : {Lucia, Lori, BaeLuxe, Roxy, Mia, Andrea, Nicole, Andy}) if (w == who) return 0x315C9C28;
+    for (const Who w : {Lucia, Lori, BaeLuxe, Roxy, Mia, Andrea, Nicole, Andy, Kat, CalsSister, Annabelle, Cecilia, Courtney, Evelyn, Linda, Liz, Lorena, Mandy,
+                       Marta, Petra, Raina, Rosebud, Scarlet, Selina, Shanese, Shirley, Stefanie, Valentina, Vicki, Yolanda, Yvonne}) if (w == who) return 0x315C9C28;
     return 0x17EEE6FA;
 }
 
