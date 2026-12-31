@@ -224,8 +224,9 @@ uint32_t layer(uint32_t item) {
 }
 
 bool top(uint32_t item) {
+    if (item == kBadge) return true;
     const uint32_t l = layer(item);
-    return l == 0x15793985 || l == 0x64B4D967 || l == 0x752A6EBA || l == 0x8FF4334D || l == 0x6593DC29;
+    return l == 0xBBFA031C || l == 0x15793985 || l == 0x64B4D967 || l == 0x752A6EBA || l == 0x8FF4334D || l == 0x6593DC29;
 }
 
 uint32_t bald(uint32_t item) {

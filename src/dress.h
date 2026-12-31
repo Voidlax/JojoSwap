@@ -17,6 +17,7 @@ struct Piece {
 using Look = std::vector<Piece>;
 
 bool install();
+bool others();  // whether the rest of the story can be dressed too
 Look pieces(const Ped& ped);  // empty when the game can't be read
 int ours(const Look& look);   // which costume, -1 none
 // Over what they have on, it hides the rest. Every frame until true: it is loaded and was put on.

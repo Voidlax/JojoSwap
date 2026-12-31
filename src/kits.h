@@ -133,8 +133,9 @@ int add();                      // 1 all of them are in, 0 the list isn't there 
 uint32_t layer(uint32_t item);  // where on the body it goes, 0 not known
 bool clothing(uint32_t item);   // something put on, not the person
 constexpr uint32_t kCrate = 0x5CA20030;  // what a found hat turns into
+constexpr uint32_t kBadge = 0x19464397;  // on a string round the neck, counts as a body
 bool shows(uint32_t item);      // clothing ours doesn't hide by itself
-bool top(uint32_t item);        // shirts, jackets, trousers: the loose ones are not hidden on everybody
+bool top(uint32_t item);        // shirts, jackets, trousers, overalls: the loose ones are not hidden on everybody
 uint32_t bald(uint32_t item);   // the way a part of the head looks when nothing of it shows, 0 none
 inline bool sheds(uint32_t item) { return bald(item) != 0; }  // hair, teeth, lashes: they only go when the game makes the ped anew
 #ifdef JOJO_DEV

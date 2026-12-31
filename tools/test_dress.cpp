@@ -101,11 +101,21 @@ int main() {
     put(g_all, 0x10, &g_records[0]), put(g_all, 0x18, 64u), put(g_all, 0x20, &g_groups[0]);
     put(fake::game, 0x0AB566C0, &g_all[0]);
 
+    // looks at the face of the entry it is given
+    const uint8_t was[] = {0x57, 0x48, 0x89, 0xD0, 0x48, 0x8D, 0x04, 0xC1, 0x48, 0x8B, 0x40, 0x18, 0x48, 0x8B, 0x78, 0x10, 0x48, 0x85, 0xFF, 0x74, 0x49, 0x48, 0x89, 0xF8, 0x5F, 0xC3};
+    const uint8_t none[] = {0x5F, 0x31, 0xC0, 0xC3};
+    memcpy(fake::game + 0x3998BAC, was, sizeof was), memcpy(fake::game + 0x3998C0A, none, sizeof none);
+    const auto face = reinterpret_cast<uint64_t (*)(const uint64_t*, uint64_t)>(fake::game + 0x3998BAC);
+    const uint64_t data[] = {0, 0, 0x1234}, empty[] = {0, 0, 0}, parts[] = {1, 2, 3, reinterpret_cast<uint64_t>(data), 5, 1, 2, 3, 0, 5, 1, 2, 3, reinterpret_cast<uint64_t>(empty), 5};
+
     fake::version++;
     check(!install() && !dress::install(), "another version of the game is left alone");
     check(add() == -1, "and nothing goes in there");
     fake::version--;
-    check(install() && dress::install(), "this one is known");
+    check(!memcmp(fake::game + 0x3998BAC, was, sizeof was) && face(parts, 0) == 0x1234, "nor is a face");
+    check(install() && dress::install() && dress::others(), "this one is known");
+    check(face(parts, 0) == 0x1234 && face(parts, 5) == 0 && face(parts, 10) == 0, "a face that isn't loaded is no face");
+    check(dress::install() && dress::others() && face(parts, 0) == 0x1234, "twice is fine");
     check(add() == 0, "waits for the list");
     g_all[0x28] = 1;
     check(add() == 0, "waits for the ones ours are made after");
@@ -115,6 +125,8 @@ int main() {
     stock(0x1111, 0, 0xB4D9D470, 0, 0), stock(0x2222, 0x1111, 0, 0, 0);      // a body
     stock(0x3333, 0, 0x15793985, 0, 0), stock(0x4444, 0x3333, 0, 0, 0);      // a shirt
     stock(0x5555, 0x4444, 0, 0, 0);                                          // in another colour
+    stock(0xCCCC, 0, 0xBBFA031C, 0, 0), stock(0xDDDD, 0xCCCC, 0, 0, 0);      // overalls
+    stock(kBadge, 0x1111, 0, 0, 0);
     stock(0xAAAA, 0, 0x9C572C78, 0, 0), stock(0xBBBB, 0xAAAA, 0, 0, 0);      // glasses
     stock(0x6666, 0, 0xB4D9D470, 0, 0, 0x612D31EA), stock(0x7777, 0x6666, 0, 0, 0);  // hair
     const int before = g_count;
@@ -164,6 +176,7 @@ int main() {
     while (kCostumes[part].who < kPeople) part++;
     const dress::Look had = dress::pieces(him);
     check(top(0x5555) && !top(0x2222) && !top(0xBBBB), "that one is a shirt");
+    check(top(0xDDDD) && top(kBadge) && !shows(0xDDDD) && !shows(kBadge), "overalls and a badge come off like one");
     const auto off = dress::strip(him, {dress::Piece{0x5555}, dress::Piece{0x2222}}, part, true);
     check(off.size() == 1 && off[0].item == 0x5555, "on the others the shirt goes too");
     g_on.insert(g_on.begin(), made(0x5555));

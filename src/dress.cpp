@@ -11,8 +11,14 @@ namespace {
 constexpr uint32_t kBuild = 1794606036;
 constexpr size_t kPedOf = 0x526E340, kLookOf = 0xFE83B0, kKeyOf = 0x1A67930, kLoaded = 0x19E4DD0, kLoad = 0x7A0E80;
 constexpr int kMostPieces = 256;
+// some of them get their face looked at when they are drawn, and ours has the game unload it: read 0x10 of nothing
+constexpr size_t kFace = 0x3998BB0;
+constexpr uint8_t kFaceWas[] = {0x48, 0x8D, 0x04, 0xC1, 0x48, 0x8B, 0x40, 0x18, 0x48, 0x8B, 0x78, 0x10, 0x48, 0x85, 0xFF, 0x74, 0x49};
+constexpr uint8_t kFaceNow[] = {0x48, 0x8B, 0x4C, 0xC1, 0x18, 0xE3, 0x53, 0x48, 0x8B, 0x79, 0x10, 0x48, 0x85, 0xFF, 0x74, 0x4A, 0x90};
+static_assert(sizeof kFaceWas == sizeof kFaceNow);
 
 uintptr_t g_game = 0;
+bool g_faces = true;
 
 template <class F> F* at(size_t rva) { return reinterpret_cast<F*>(g_game + rva); }
 uintptr_t pedOf(const Ped& ped) { return at<uintptr_t(const Entity*)>(kPedOf)(&ped); }
@@ -83,6 +89,17 @@ bool place(const Ped& who, const Piece& piece, bool again) {
     return true;
 }
 
+bool noFace() {
+    uint8_t* p = at<uint8_t>(kFace);
+    if (memcmp(p, kFaceNow, sizeof kFaceNow) == 0) return true;
+    DWORD was = 0;
+    if (memcmp(p, kFaceWas, sizeof kFaceWas) != 0 || !VirtualProtect(p, sizeof kFaceNow, PAGE_EXECUTE_READWRITE, &was)) return false;
+    memcpy(p, kFaceNow, sizeof kFaceNow);
+    VirtualProtect(p, sizeof kFaceNow, was, &was);
+    FlushInstructionCache(GetCurrentProcess(), p, sizeof kFaceNow);
+    return true;
+}
+
 }  // namespace
 
 bool install() {
@@ -96,6 +113,7 @@ bool install() {
     for (const auto& f : first)
         if (!game || size < 0x5300000 || memcmp(reinterpret_cast<void*>(game + f.at), f.bytes, f.n) != 0) return false;
     g_game = game;
+    if (!noFace()) logLine("JojoSwap: the face check is not where it was, the others of the story stay themselves"), g_faces = false;
     return true;
 }
 
@@ -105,6 +123,8 @@ Look pieces(const Ped& who) {
     static Piece all[kMostPieces];
     return Look(all, all + readPieces(ped, all));
 }
+
+bool others() { return g_faces; }
 
 int ours(const Look& look) {
     for (const Piece& p : look) if (const int i = kits::of(p.item); i >= 0) return i;

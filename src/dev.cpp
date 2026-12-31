@@ -74,7 +74,7 @@ void dressed(const char* who, const Ped& p) {
     std::ostringstream s;
     for (const dress::Piece& piece : dress::pieces(p)) s << std::hex << ' ' << piece.item << ':' << kits::layer(piece.item) << (kits::of(piece.item) >= 0 ? "*" : "");
     const Vector3 at = ENTITY::GET_ENTITY_COORDS(p, FALSE);
-    say("%s %llx at %.2f %.2f %.2f heading %.2f health %d wears%s", who, vh::invoke<unsigned long long>(0x6DEF2C9A2589560Cull, p), at.x, at.y, at.z, ENTITY::GET_ENTITY_HEADING(p), ENTITY::GET_ENTITY_HEALTH(p), s.str().c_str());
+    say("%s %llx at %.2f %.2f %.2f heading %.2f health %d%s wears%s", who, vh::invoke<unsigned long long>(0x6DEF2C9A2589560Cull, p), at.x, at.y, at.z, ENTITY::GET_ENTITY_HEADING(p), ENTITY::GET_ENTITY_HEALTH(p), PED::IS_PED_READY_TO_RENDER(p) ? "" : " not ready", s.str().c_str());
 }
 
 // a camera of its own that stays beside him, 90 is his left
@@ -324,7 +324,10 @@ void run(const std::string& line, const Ped& me) {
         say("row of %d", static_cast<int>(all.size()));
     } else if (cmd == "gone") {
         int n = 0;
-        for (const Ped& o : theirs(p, 40)) ENTITY::SET_ENTITY_COORDS(o, {p.x, p.y, p.z - 60}, FALSE, FALSE, FALSE, FALSE, -1.0f), ENTITY::SET_ENTITY_VISIBLE(o, FALSE), n++;
+        for (Ped o : theirs(p, 90)) {
+            ENTITY::SET_ENTITY_AS_MISSION_ENTITY(o, TRUE, TRUE);
+            PED::DELETE_PED(reinterpret_cast<Any>(&o)), n++;
+        }
         say("gone %d", n);
     } else if (cmd == "peel") {  // peel 0 4: the first four of what the first one has on, off
         static std::vector<uint32_t> had;

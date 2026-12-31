@@ -17,6 +17,7 @@ struct Body {
     int on = -1, tries = 0;
     bool was = false;   // had it on
     bool over = false;  // over their own, not made anew by the game
+    bool whole = false;  // the game is done making them
     double since = 0;
     double next = 0, missing = -1, asked = -9, proper = -9, owes = 0, shed = 0;
     dress::Look gone;  // their own, taken off
@@ -322,7 +323,9 @@ void lookForCast(const Scene& s) {
 void cast(const Settings& set, double t) {
     for (auto& [who, b] : g_cast) {
         if (t < b.next || nobody(b.ped)) continue;
-        wear(b, set.cast ? kits::first(static_cast<kits::Who>(who)) : -1, t);
+        // whoever made them waits for that, and it never comes with ours on
+        if (!b.whole && !(b.whole = PED::IS_PED_READY_TO_RENDER(b.ped) || dress::ours(dress::pieces(b.ped)) >= 0)) continue;
+        wear(b, set.cast && dress::others() ? kits::first(static_cast<kits::Who>(who)) : -1, t);
     }
 }
 

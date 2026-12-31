@@ -29,7 +29,9 @@ bool shows(uint32_t i) { return i == 0xBBBB; }
 bool top(uint32_t i) { return i == 0x6666; }
 uint32_t bald(uint32_t i) { return i == 0x7777 ? 0x612D31EA : 0; }
 }
+static const bool* g_others = nullptr;
 namespace dress {
+bool others() { return !g_others || *g_others; }
 Look pieces(const Ped& p) { Look l; for (uint32_t i : g_on[p.a]) { Piece x; x.item = i; l.push_back(x); } return l; }
 int ours(const Look& l) { for (const Piece& p : l) if (const int i = kits::of(p.item); i >= 0) return i; return -1; }
 bool put(const Ped& p, int c, bool) { g_on[p.a].push_back(kits::kCostumes[c].item); return true; }
@@ -171,7 +173,15 @@ int main() {
     // Cal is known by his model, all of it
     const Ped cal{7, 0}, like{8, 0};
     fake::natives[0x6DEF2C9A2589560Cull] = [](const fake::Args& a) { return a.a[0] == 7 ? kits::kCast[g_part].model : a.a[0] == 8 ? kits::kCast[g_part].model & 0xFFFFFFFF : a.a[0]; };
-    g_on[7] = g_on[8] = jeans, g_near.push_back(cal), g_near.push_back(like), run(3);
+    static bool made = false, others = false;
+    g_others = &others;
+    fake::natives[0x273014C35F437051ull] = [](const fake::Args&) { return made ? 1 : 0; };
+    g_on[7] = g_on[8] = jeans, g_near.push_back(cal), g_near.push_back(like), run(30);
+    check(on(cal) == -1 && g_on[7] == jeans, "nobody is touched while the game is still making them");
+    made = true, run(3);
+    check(on(cal) == -1, "nor when the game can't take it");
+    others = true, run(3);
+    made = false;
     check(on(cal) == kits::first(kits::Cal) && g_on[8] == jeans, "Cal is Kakyoin, somebody else isn't");
     check(has(cal, 0x7777) == 1 && !has(cal, 0xBBBB), "with a head to talk with");
     s.story = false, run(3);
@@ -183,7 +193,7 @@ int main() {
     g_on[7] = jeans, run(2);
     set.cast = false, run(3);
     check(on(cal) == -1 && has(cal, 0xBBBB) == 1 && g_on[7].size() == jeans.size(), "and himself again");
-    set.cast = true, run(2), g_near.pop_back(), g_near.pop_back(), run(2);
+    made = true, set.cast = true, run(2), g_near.pop_back(), g_near.pop_back(), run(2);
     int right = 0;
     for (g_part = 0; g_part < static_cast<int>(std::size(kits::kCast)); g_part++) {
         g_on[7] = jeans, g_near.push_back(cal), run(3);
