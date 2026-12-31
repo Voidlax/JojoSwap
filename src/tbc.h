@@ -5,7 +5,7 @@
 namespace tbc {
 
 enum Word { Wasted, Busted, Failed, kWords };
-struct Now { bool dead = false, caught = false, faded = false, paused = false; };
+struct Now { bool dead = false, wanted = false, faded = false, paused = false; };
 
 class End {
 public:
@@ -15,7 +15,7 @@ public:
 private:
     int m_had[kWords] = {};
     bool m_new = true;
-    double m_from = -1, m_last = -99, m_dead = -99, m_caught = -99;
+    double m_from = -1, m_last = -99, m_dead = -99, m_wanted = -99;
     Word m_word = kWords;
 };
 

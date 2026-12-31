@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.4 (31 December 2026)
+
+- almost everyone in the story is a JoJo character now, some of them are Stands
+- to be continued screen when you die, get busted or fail a mission
+- they say something every time focus mode starts and stops, with a lot more lines
+
 ## 0.9.3 (30 December 2026)
 
 - one more character, just the name and photos

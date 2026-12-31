@@ -23,9 +23,9 @@ End g_end;
 
 int End::hides(const Now& now, double t) {
     if (now.dead) m_dead = t;
-    if (now.caught) m_caught = t;
+    if (now.wanted) m_wanted = t;
     // the menus have the same words
-    return (t - m_dead < 1.5 ? 1 << Wasted : 0) | (t - m_caught < 6 ? 1 << Busted : 0) | (now.paused ? 0 : 1 << Failed);
+    return (t - m_dead < 1.5 ? 1 << Wasted : 0) | (t - m_wanted < 6 && !now.paused ? 1 << Busted : 0) | (now.paused ? 0 : 1 << Failed);
 }
 
 double End::step(const Now& now, const int (&asked)[kWords], double t) {
@@ -61,7 +61,7 @@ void step(bool on, bool paused, double t) {
     const Ped me = PLAYER::PLAYER_PED_ID();
     const bool there = me.valid() && ENTITY::DOES_ENTITY_EXIST(me);
     Now now;
-    now.dead = there && ENTITY::IS_ENTITY_DEAD(me), now.caught = there && TASK::IS_PED_BEING_ARRESTED(me);
+    now.dead = there && ENTITY::IS_ENTITY_DEAD(me), now.wanted = there && PLAYER::GET_PLAYER_WANTED_LEVEL(me) > 0;  // IS_PED_BEING_ARRESTED never says yes
     now.faded = CAM::IS_SCREEN_FADED_OUT(), now.paused = paused;
     int asked[kWords];
     for (int i = 0; i < kWords; i++) asked[i] = names::wanted(i);

@@ -2,7 +2,7 @@
 # The zip people get. Build first.
 set -e
 cd "$(dirname "$0")"
-V=${1:-0.9.3}
+V=${1:-0.9.4}
 Z=dist/zip
 rm -rf $Z dist/JojoSwap-$V.zip
 mkdir -p $Z/plugins/JojoSwap $Z/mods/stream/jojo $Z/mods/textures/jojo $Z/licenses

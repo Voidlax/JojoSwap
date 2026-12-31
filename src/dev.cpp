@@ -121,7 +121,7 @@ void ends(const Ped& me, double t) {
     for (int i = 0; i < 3; i++) {
         const int n = names::wanted(i);
         if (n == had[i] || t - at[i] < 1) continue;
-        say("%.2f word %d wanted %d dead %d caught %d faded %d slow %d", t, i, n - had[i], ENTITY::IS_ENTITY_DEAD(me), TASK::IS_PED_BEING_ARRESTED(me), CAM::IS_SCREEN_FADED_OUT(), PLAYER::IS_SPECIAL_ABILITY_ACTIVE(me, 0) || PLAYER::IS_SPECIAL_ABILITY_ACTIVE(me, 1));
+        say("%.2f word %d wanted %d dead %d caught %d%d%d%d stars %d faded %d slow %d", t, i, n - had[i], ENTITY::IS_ENTITY_DEAD(me), TASK::IS_PED_BEING_ARRESTED(me), PLAYER::IS_PLAYER_BEING_ARRESTED(me, FALSE), PLAYER::IS_PLAYER_BEING_ARRESTED(me, TRUE), TASK::IS_PED_CUFFED(me), PLAYER::GET_PLAYER_WANTED_LEVEL(me), CAM::IS_SCREEN_FADED_OUT(), PLAYER::IS_SPECIAL_ABILITY_ACTIVE(me, 0) || PLAYER::IS_SPECIAL_ABILITY_ACTIVE(me, 1));
         had[i] = n, at[i] = t;
     }
 }
@@ -397,6 +397,16 @@ void run(const std::string& line, const Ped& me) {
         int n = 10;
         in >> n;
         PED::APPLY_DAMAGE_TO_PED(me, n, 0, me, FALSE, 0);
+    } else if (cmd == "stars") {  // stars 2, 0 none
+        int n = 1;
+        in >> n;
+        if (n) PLAYER::VI_RAISE_PLAYER_WANTED_LEVEL(me, n); else PLAYER::CLEAR_PLAYER_WANTED_LEVEL(me);
+        say("stars %d", PLAYER::GET_PLAYER_WANTED_LEVEL(me));
+    } else if (cmd == "arrest") {  // whoever is closest does it
+        const auto all = close(me, VH_WORLD_PEDS);
+        if (all.empty()) return say("nobody");
+        TASK::TASK_ARREST_PED(all[0], me);
+        say("arrest %llx at %.1f, wanted %d", static_cast<unsigned long long>(all[0].a), std::hypot(ENTITY::GET_ENTITY_COORDS(all[0], FALSE).x - p.x, ENTITY::GET_ENTITY_COORDS(all[0], FALSE).y - p.y), PLAYER::GET_PLAYER_WANTED_LEVEL(me));
     } else if (cmd == "jump") {
         TASK::TASK_JUMP(me, FALSE);
     } else if (cmd == "tp") {
